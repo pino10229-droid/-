@@ -1,4 +1,12 @@
 @font-face {
+  font-family: "イカモドキモドキ";
+  src: url("./fonts/IkaModokiModoki.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+  unicode-range: U+0030-0039, U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF;
+}
+
+@font-face {
   font-family: "Splatoon";
   src: url("./fonts/splatoon.ttf") format("truetype");
   font-display: swap;
@@ -19,7 +27,8 @@ body {
   margin: 0;
   color: white;
   font:
-    bold 15px Arial,
+    bold 15px "イカモドキモドキ",
+    Arial,
     "Yu Gothic",
     sans-serif;
   background: radial-gradient(#ffffff12 1px, transparent 1.4px) 0 0/8px 8px;
@@ -483,5 +492,5 @@ footer,
 .enter,
 .enter:hover,
 #details output {
-  font-family: "Splatoon", "Arial Black", "Yu Gothic", sans-serif;
+  font-family: "イカモドキモドキ", "Splatoon", "Arial Black", "Yu Gothic", sans-serif;
 }
