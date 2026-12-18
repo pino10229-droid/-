@@ -481,6 +481,17 @@ html:has(#dive[open]) {
   pointer-events: auto;
   touch-action: none;
 }
+canvas.weapon-ink {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+#roll strong[role="button"],
+#details output[role="button"] {
+  cursor: pointer;
+}
 
 .logo,
 h1,

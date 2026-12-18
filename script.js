@@ -189,8 +189,32 @@ const weapons = [
 ];
 const result = document.querySelector("#roll strong");
 const draw = document.querySelector("#draw");
-draw.onclick = async () => {
+const rollPage = document.querySelector("#roll");
+function fireWeapon(name, output) {
+  if (dive.open && output?.isConnected) {
+    weaponInk.play(name, dive, output.nextElementSibling, reduced.matches);
+  } else if (!dive.open) {
+    weaponInk.play(name, rollPage, rollPage.querySelector("h2"), reduced.matches);
+  }
+}
+function enableReplay(label) {
+  label.setAttribute("role", "button");
+  label.tabIndex = 0;
+  label.title = "もう一度撃つ";
+  label.onclick = event => {
+    event.stopPropagation();
+    if (!draw.disabled) fireWeapon(label.textContent, label);
+  };
+  label.onkeydown = event => {
+    if (event.key === " " || event.key === "Enter") {
+      event.preventDefault();
+      label.click();
+    }
+  };
+}
+async function drawWeapon(output) {
   if (draw.disabled) return;
+  weaponInk.stop();
   const previous = result.textContent;
   const choices = weapons.filter((name) => name !== previous);
   const winner = choices[Math.floor(Math.random() * choices.length)];
@@ -214,12 +238,17 @@ draw.onclick = async () => {
       [{ scale: ".8" }, { scale: "1.22", offset: 0.35 }, { scale: "1" }],
       { duration: 380, easing: "ease-out" },
     );
-    const box = result.getBoundingClientRect();
-    if (box.bottom > 0 && box.top < innerHeight) {
-      burstAt(box.left, box.top, colors[0]);
-      burstAt(box.right, box.bottom, colors[2]);
-    }
   }
+  enableReplay(result);
+  if (output) {
+    output.textContent = winner;
+    enableReplay(output);
+  }
+  fireWeapon(winner, output);
+}
+draw.onclick = event => {
+  event.stopPropagation();
+  return drawWeapon();
 };
 
 const canvas = document.querySelector("#back");
@@ -283,6 +312,7 @@ const paintLayers = new Map();
 const resetPaint = document.querySelector("#reset-paint");
 let resetTimer;
 function clearPaint() {
+  weaponInk.stop();
   document.querySelectorAll("canvas.spray").forEach((mark) => mark.remove());
   for (const layer of paintLayers.values()) layer.remove();
   paintLayers.clear();
@@ -444,13 +474,13 @@ function stamp(mark, x, y, size) {
   }
 }
 
-function burstAt(x, y, color, permanent = false) {
+function burstAt(x, y, color) {
   const mark = document.createElement("canvas");
   mark.width = mark.height = 256;
   mark.className = "hit";
   mark.setAttribute("aria-hidden", "true");
   mark.style.left = x + "px";
-  mark.style.top = (permanent ? y + scrollY : y) + "px";
+  mark.style.top = y + scrollY + "px";
   const size = 90 + Math.floor(Math.random() * 91);
   mark.style.width = mark.style.height = size + "px";
   const ink = mark.getContext("2d");
@@ -475,14 +505,10 @@ function burstAt(x, y, color, permanent = false) {
     );
     ink.fill();
   }
-  if (permanent) {
-    stamp(mark, x, y, size);
-    if (reduced.matches) return;
-    mark.classList.add("spray");
-    main.append(mark);
-  } else {
-    document.body.append(mark);
-  }
+  stamp(mark, x, y, size);
+  if (reduced.matches) return;
+  mark.classList.add("spray");
+  main.append(mark);
   const effect = mark.animate(
     [
       { scale: ".1", opacity: 1 },
@@ -546,7 +572,7 @@ function sprayAt(x, y) {
     const hit = inkAt(hits[i], x, y);
     if (hit) choices = choices.filter((color) => color !== hit);
   }
-  burstAt(x, y, choices[Math.floor(Math.random() * choices.length)], true);
+  burstAt(x, y, choices[Math.floor(Math.random() * choices.length)]);
 }
 const scenes = new Map();
 const easeOut = (t) => 1 - (1 - t) ** 3;
@@ -682,7 +708,7 @@ document.addEventListener("pointerdown", (event) => {
     event.pointerType !== "mouse" ||
     event.button !== 0 ||
     !main.contains(event.target) ||
-    event.target.closest("a, button:not(.enter)")
+    event.target.closest("a, button:not(.enter), [role='button']")
   )
     return;
   drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
@@ -752,8 +778,7 @@ function createBoard(page) {
       button.disabled = true;
       const output = board.querySelector("output");
       output.textContent = "抽選中…";
-      await draw.onclick();
-      output.textContent = result.textContent;
+      await drawWeapon(output);
       addRow(result.textContent);
       button.disabled = false;
     };
@@ -801,6 +826,7 @@ let origin,
   busy = false;
 const pool = makeSplash(1.3, 13);
 function transition(opening) {
+  weaponInk.stop();
   busy = true;
   const brush = water.getContext("2d");
   const w = (water.width = dive.clientWidth);
