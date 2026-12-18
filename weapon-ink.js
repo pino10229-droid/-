@@ -6,7 +6,13 @@ const weaponInk = (() => {
   };
   const gun = (names, frames, radius, spread, count, extra = {}) =>
     register(names, "gun", { frames, radius, spread, count, ...extra });
-  gun("スプラシューター|ヒーローシューター|オーダーシューター|オクタシューター", 6, 36, 36, 8);
+  gun(
+    "スプラシューター|ヒーローシューター|オーダーシューター|オクタシューター",
+    6,
+    36,
+    36,
+    8,
+  );
   gun(".96ガロン", 12, 54, 49, 4);
   gun(".52ガロン", 9, 45, 42, 5);
   gun("シャープマーカー", 5, 29, 0, 10);
@@ -30,8 +36,15 @@ const weaponInk = (() => {
   dual("デュアルスイーパー", 6, 30, 29, 8);
   dual("ガエンFF", 8, 34, 20, 6);
 
-  const spin = (names, charge, radius, spread, count, frames = 4, shift = false) =>
-    gun(names, frames, radius, spread, count, { charge, shift });
+  const spin = (
+    names,
+    charge,
+    radius,
+    spread,
+    count,
+    frames = 4,
+    shift = false,
+  ) => gun(names, frames, radius, spread, count, { charge, shift });
   spin("ハイドラント", 480, 38, 35, 19);
   spin("クーゲルシュライバー", 290, 32, 56, 16, 3, true);
   spin("スプラスピナー", 175, 30, 43, 11);
@@ -69,27 +82,53 @@ const weaponInk = (() => {
   blast("ラピッドブラスター", 101, 255);
   blast("S-BLAST", 88, 265);
 
-  register("パラシェルター|オーダーパラシェルター", "pellets", { rings: [6, 4], reach: 147 });
+  register("パラシェルター|オーダーパラシェルター", "pellets", {
+    rings: [6, 4],
+    reach: 147,
+  });
   register("キャンピングシェルター", "pellets", { rings: [6, 6], reach: 182 });
   register("スパイガジェット", "pellets", { rings: [2, 4], reach: 130 });
   register("24式張替傘", "pellets", { rings: [6, 4], reach: 106 });
-  register("トライストリンガー|オーダーストリンガー", "arrow", { count: 3, charge: 285, reach: 138 });
+  register("トライストリンガー|オーダーストリンガー", "arrow", {
+    count: 3,
+    charge: 285,
+    reach: 138,
+  });
   register("フルイドV", "arrow", { count: 5, charge: 365, reach: 237 });
   register("LACT-450", "arrow", { count: 3, charge: 0, reach: 156 });
-  register("ドライブワイパー", "slash", { charge: 180, reach: 147, radius: 31 });
-  register("ジムワイパー|オーダーワイパー", "slash", { charge: 290, reach: 163, radius: 41 });
-  register("デンタルワイパー", "slash", { charge: 350, reach: 263, radius: 39, horizontal: true });
+  register("ドライブワイパー", "slash", {
+    charge: 180,
+    reach: 147,
+    radius: 31,
+  });
+  register("ジムワイパー|オーダーワイパー", "slash", {
+    charge: 290,
+    reach: 163,
+    radius: 41,
+  });
+  register("デンタルワイパー", "slash", {
+    charge: 350,
+    reach: 263,
+    radius: 39,
+    horizontal: true,
+  });
   register("バケットスロッシャー|オーダースロッシャー", "bucket", { count: 1 });
   register("ヒッセン", "bucket", { count: 3 });
   register("モップリン", "bucket", { count: 2 });
   register("オーバーフロッシャー", "bubble", { count: 4 });
-  register("エクスプロッシャー", "blast", { radius: 152, travel: 335, count: 1, lob: true });
+  register("エクスプロッシャー", "blast", {
+    radius: 152,
+    travel: 335,
+    count: 1,
+    lob: true,
+  });
   register("スクリュースロッシャー", "spiral", { radius: 80 });
 
   const tau = Math.PI * 2;
-  const random = n => (Math.random() * 2 - 1) * n;
-  const clamp = t => Math.max(0, Math.min(1, t));
-  const lookup = name => profiles.find(p => p.prefixes.some(prefix => name.startsWith(prefix)));
+  const random = (n) => (Math.random() * 2 - 1) * n;
+  const clamp = (t) => Math.max(0, Math.min(1, t));
+  const lookup = (name) =>
+    profiles.find((p) => p.prefixes.some((prefix) => name.startsWith(prefix)));
 
   function plan(p) {
     const hits = [];
@@ -103,65 +142,124 @@ const weaponInk = (() => {
         const side = i % 2 ? 1 : -1;
         const tight = p.shift && i >= 9;
         const spread = tight ? 9 : p.spread;
-        const sweep = i / (count - 1) - .5;
-        const x = p.dual ? side * 100 + sweep * 65 : sweep * (count === 3 ? 145 : 285);
+        const sweep = i / (count - 1) - 0.5;
+        const x = p.dual
+          ? side * 100 + sweep * 65
+          : sweep * (count === 3 ? 145 : 285);
         const first = p.first && !i;
-        fire(at, x + (first ? 0 : random(spread)), -sweep * 68 + (first ? 0 : random(spread)),
-          first ? 46 : radius, { side: p.dual ? side : 1 });
-        at += (first ? 9 : tight ? 5 : p.frames) * 1000 / 60;
+        fire(
+          at,
+          x + (first ? 0 : random(spread)),
+          -sweep * 68 + (first ? 0 : random(spread)),
+          first ? 46 : radius,
+          { side: p.dual ? side : 1 },
+        );
+        at += ((first ? 9 : tight ? 5 : p.frames) * 1000) / 60;
       }
     } else if (type === "beam") {
       for (let i = 0; i < count; i++) {
-        fire(charge + i * 160, (i - (count - 1) / 2) * 69, count > 1 ? random(23) : 0,
-          radius, { travel: 70, beam: true, sy: 1.22 });
+        fire(
+          charge + i * 160,
+          (i - (count - 1) / 2) * 69,
+          count > 1 ? random(23) : 0,
+          radius,
+          { travel: 70, beam: true, sy: 1.22 },
+        );
       }
     } else if (type === "fan") {
       for (let j = 0; j < p.swings; j++) {
         const side = j % 2 ? -1 : 1;
         const brush = p.swings > 1;
         for (let i = 0; i < count; i++) {
-          const u = 2 * i / (count - 1) - 1;
-          const y = brush ? (j - (p.swings - 1) / 2) * 68 + u * side * 48 : u * u * 54 - 24;
-          fire(charge + j * 215 + (u + 1) * (brush ? 54 : 12), u * reach * side, y + random(18),
-            radius + random(8), { arc: 120, side: brush ? -side : u, sy: brush ? .69 : 1.45,
-              sx: brush ? 1.65 : 1, angle: brush ? side * .29 : u * -.23 });
+          const u = (2 * i) / (count - 1) - 1;
+          const y = brush
+            ? (j - (p.swings - 1) / 2) * 68 + u * side * 48
+            : u * u * 54 - 24;
+          fire(
+            charge + j * 215 + (u + 1) * (brush ? 54 : 12),
+            u * reach * side,
+            y + random(18),
+            radius + random(8),
+            {
+              arc: 120,
+              side: brush ? -side : u,
+              sy: brush ? 0.69 : 1.45,
+              sx: brush ? 1.65 : 1,
+              angle: brush ? side * 0.29 : u * -0.23,
+            },
+          );
         }
       }
     } else if (type === "pellets") {
       fire(0, 0, 0, 39);
       p.rings.forEach((num, ring) => {
         for (let i = 0; i < num; i++) {
-          const a = tau * i / num + ring * .72 + random(.11);
-          const d = reach * (ring ? 1 : .54);
-          fire(0, Math.cos(a) * d, Math.sin(a) * d * .72, ring ? 25 : 31, { travel: 135 });
+          const a = (tau * i) / num + ring * 0.72 + random(0.11);
+          const d = reach * (ring ? 1 : 0.54);
+          fire(0, Math.cos(a) * d, Math.sin(a) * d * 0.72, ring ? 25 : 31, {
+            travel: 135,
+          });
         }
       });
     } else if (type === "arrow") {
       for (let i = 0; i < count; i++) {
-        const u = 2 * i / (count - 1) - 1;
-        fire(charge, u * reach, 22 * u * u, charge ? 21 : 49,
-          { travel: 130, fuse: charge ? 767 : 0, sy: 1.38, side: u });
+        const u = (2 * i) / (count - 1) - 1;
+        fire(charge, u * reach, 22 * u * u, charge ? 21 : 49, {
+          travel: 130,
+          fuse: charge ? 767 : 0,
+          sy: 1.38,
+          side: u,
+        });
       }
     } else if (type === "slash") {
       for (let i = -3; i <= 3; i++) {
-        const u = i / 3, d = reach * u;
-        fire(charge + i * 9, p.horizontal ? d : d * .08, p.horizontal ? -12 * u : d,
-          radius * (1 - .25 * u * u), { sx: p.horizontal ? 1.95 : 1, sy: p.horizontal ? 1 : 1.55, travel: 105 });
+        const u = i / 3,
+          d = reach * u;
+        fire(
+          charge + i * 9,
+          p.horizontal ? d : d * 0.08,
+          p.horizontal ? -12 * u : d,
+          radius * (1 - 0.25 * u * u),
+          {
+            sx: p.horizontal ? 1.95 : 1,
+            sy: p.horizontal ? 1 : 1.55,
+            travel: 105,
+          },
+        );
       }
     } else if (type === "bucket") {
       for (let i = 0; i < count; i++) {
         const offset = i - (count - 1) / 2;
-        fire(count === 2 ? i * 133 : 0, offset * 146, random(18), count === 1 ? 97 : 66,
-          { sy: 1.52, angle: offset * .34, arc: 220, travel: 290, side: offset });
+        fire(
+          count === 2 ? i * 133 : 0,
+          offset * 146,
+          random(18),
+          count === 1 ? 97 : 66,
+          {
+            sy: 1.52,
+            angle: offset * 0.34,
+            arc: 220,
+            travel: 290,
+            side: offset,
+          },
+        );
       }
     } else if (type === "bubble") {
-      for (let i = 0; i < 4; i++) fire(i * 83, i * 79 - 118, 35 * Math.cos(i * 2), 32,
-        { travel: 260, bubble: true, arc: 105 });
+      for (let i = 0; i < 4; i++)
+        fire(i * 83, i * 79 - 118, 35 * Math.cos(i * 2), 32, {
+          travel: 260,
+          bubble: true,
+          arc: 105,
+        });
     } else if (type === "spiral") {
       fire(0, 0, 0, radius, { spin: true, travel: 335, arc: 95 });
     } else if (type === "blast") {
-      for (let i = 0; i < count; i++) fire(i * 333, (i - (count - 1) / 2) * 149, 0, radius,
-        { blast: true, travel: p.travel, arc: p.lob ? 216 : 0 });
+      for (let i = 0; i < count; i++)
+        fire(i * 333, (i - (count - 1) / 2) * 149, 0, radius, {
+          blast: true,
+          travel: p.travel,
+          arc: p.lob ? 216 : 0,
+        });
     }
     return hits;
   }
@@ -173,27 +271,43 @@ const weaponInk = (() => {
     const dots = [];
     const arms = (explosive ? 13 : 7) + Math.floor(Math.random() * 5);
     const step = tau / arms;
-    path.moveTo(.8, 0);
+    path.moveTo(0.8, 0);
     for (let i = 0; i < arms; i++) {
-      const reach = round ? .87 + random(.09) : (explosive ? 1.19 : .98) + random(.43);
-      const a = (i + .5) * step;
-      const point = (d, offset) => [d * Math.cos(a + step * offset), d * Math.sin(a + step * offset)];
-      const thick = .19 + random(.11);
-      const lean = random(.16);
-      path.bezierCurveTo(...point(.79, -.22), ...point(reach, lean - thick), ...point(reach, lean));
-      path.bezierCurveTo(...point(reach, lean + thick), ...point(.79, .22), ...point(.8, .5));
-      const d = reach + .29 + Math.random() * .48;
-      const r = .033 + Math.random() * .095;
+      const reach = round
+        ? 0.87 + random(0.09)
+        : (explosive ? 1.19 : 0.98) + random(0.43);
+      const a = (i + 0.5) * step;
+      const point = (d, offset) => [
+        d * Math.cos(a + step * offset),
+        d * Math.sin(a + step * offset),
+      ];
+      const thick = 0.19 + random(0.11);
+      const lean = random(0.16);
+      path.bezierCurveTo(
+        ...point(0.79, -0.22),
+        ...point(reach, lean - thick),
+        ...point(reach, lean),
+      );
+      path.bezierCurveTo(
+        ...point(reach, lean + thick),
+        ...point(0.79, 0.22),
+        ...point(0.8, 0.5),
+      );
+      const d = reach + 0.29 + Math.random() * 0.48;
+      const r = 0.033 + Math.random() * 0.095;
       dots.push({ a, d, r });
     }
     path.closePath();
     const drips = [];
     if (!round && !hit.fuse && !hit.beam && p.type !== "slash") {
       const large = hit.radius > 64;
-      const n = large ? 3 : Math.random() < .42 ? 1 : 0;
+      const n = large ? 3 : Math.random() < 0.42 ? 1 : 0;
       for (let i = 0; i < n; i++) {
-        drips.push({ offset: random(.56), length: .8 + Math.random() * (large ? .62 : 1.14),
-          width: .042 + Math.random() * .065 });
+        drips.push({
+          offset: random(0.56),
+          length: 0.8 + Math.random() * (large ? 0.62 : 1.14),
+          width: 0.042 + Math.random() * 0.065,
+        });
       }
     }
     return { path, dots, drips };
@@ -209,19 +323,22 @@ const weaponInk = (() => {
     const { x, y, side, arc = 0, beam, bubble, spin } = hit;
     const startX = 275 * side;
     const startY = 405;
-    const point = s => [x + (startX - x) * (1 - s), y + (startY - y) * (1 - s) - arc * 4 * s * (1 - s)];
+    const point = (s) => [
+      x + (startX - x) * (1 - s),
+      y + (startY - y) * (1 - s) - arc * 4 * s * (1 - s),
+    ];
     const [px, py] = point(t);
-    const r = Math.min(40, hit.radius * .55) * (2.7 - t * 1.85);
+    const r = Math.min(40, hit.radius * 0.55) * (2.7 - t * 1.85);
     ctx.save();
     ctx.lineCap = "round";
     if (!bubble) {
       ctx.beginPath();
-      ctx.moveTo(...point(beam ? 0 : t * .68));
+      ctx.moveTo(...point(beam ? 0 : t * 0.68));
       ctx.lineTo(px, py);
-      ctx.lineWidth = beam ? 22 : r * .85;
+      ctx.lineWidth = beam ? 22 : r * 0.85;
       ctx.strokeStyle = color + "9c";
       ctx.stroke();
-      ctx.lineWidth = beam ? 6 : r * .15;
+      ctx.lineWidth = beam ? 6 : r * 0.15;
       ctx.strokeStyle = "#ffffffba";
       ctx.stroke();
     }
@@ -244,7 +361,14 @@ const weaponInk = (() => {
     ctx.strokeStyle = bubble ? "#ffffffd9" : "#17102566";
     ctx.stroke();
     ctx.fillStyle = "#ffffffcb";
-    ellipse(ctx, -radius * .36, -radius * .52, radius * .31, radius * .12, -.6);
+    ellipse(
+      ctx,
+      -radius * 0.36,
+      -radius * 0.52,
+      radius * 0.31,
+      radius * 0.12,
+      -0.6,
+    );
     ctx.restore();
   }
 
@@ -252,12 +376,13 @@ const weaponInk = (() => {
     const { x, y, sx = 1, sy = 1, angle = 0, path, dots } = hit;
     const power = explode ? 70 : hit.radius;
     const t = clamp(age / 215);
-    const size = power * (1 - .85 * (1 - t) ** 5 + .105 * Math.sin(t * Math.PI));
+    const size =
+      power * (1 - 0.85 * (1 - t) ** 5 + 0.105 * Math.sin(t * Math.PI));
     ctx.save();
     ctx.translate(x, y);
     if ((explode || hit.blast || hit.beam) && t < 1) {
       ctx.beginPath();
-      ctx.arc(0, 0, power * (.7 + 1.2 * t), 0, tau);
+      ctx.arc(0, 0, power * (0.7 + 1.2 * t), 0, tau);
       ctx.strokeStyle = "#ffffffb0";
       ctx.lineWidth = 11 * (1 - t);
       ctx.stroke();
@@ -266,13 +391,13 @@ const weaponInk = (() => {
     for (const drip of hit.drips) {
       const flow = clamp((age - 60) / 480);
       const x = drip.offset * size * sx;
-      const y = size * (.46 + (drip.length - .46) * flow ** .65);
+      const y = size * (0.46 + (drip.length - 0.46) * flow ** 0.65);
       const r = size * drip.width;
       ctx.beginPath();
       ctx.moveTo(x - 2.2 * r, 0);
-      ctx.quadraticCurveTo(x - .4 * r, y * .67, x - r, y);
+      ctx.quadraticCurveTo(x - 0.4 * r, y * 0.67, x - r, y);
       ctx.arc(x, y, r, Math.PI, 0, true);
-      ctx.quadraticCurveTo(x + .4 * r, y * .67, x + 2.2 * r, 0);
+      ctx.quadraticCurveTo(x + 0.4 * r, y * 0.67, x + 2.2 * r, 0);
       ctx.fill();
     }
     ctx.rotate(angle);
@@ -284,11 +409,18 @@ const weaponInk = (() => {
     const fly = 1 - (1 - clamp(age / 340)) ** 3;
     for (const { a, d, r } of dots) {
       const length = d * fly;
-      ellipse(ctx, Math.cos(a) * length, Math.sin(a) * length + .18 * fly ** 3, r * (2.3 - fly), r, a);
+      ellipse(
+        ctx,
+        Math.cos(a) * length,
+        Math.sin(a) * length + 0.18 * fly ** 3,
+        r * (2.3 - fly),
+        r,
+        a,
+      );
     }
     ctx.fillStyle = "#ffffff65";
-    ellipse(ctx, -.34, -.49, .23, .066, -.57);
-    ellipse(ctx, -.56, -.26, .055, .043);
+    ellipse(ctx, -0.34, -0.49, 0.23, 0.066, -0.57);
+    ellipse(ctx, -0.56, -0.26, 0.055, 0.043);
     ctx.restore();
   }
 
@@ -304,20 +436,31 @@ const weaponInk = (() => {
     const canvas = document.createElement("canvas");
     canvas.className = "weapon-ink";
     canvas.setAttribute("aria-hidden", "true");
-    const w = bounds.width, h = bounds.height;
+    const w = bounds.width,
+      h = bounds.height;
     const ratio = Math.min(2, devicePixelRatio, 2200 / Math.max(w, h));
     canvas.width = w * ratio;
     canvas.height = h * ratio;
     host.append(canvas);
     const ctx = canvas.getContext("2d");
-    const tall = p.type === "slash" && !p.horizontal || p.type === "blast" || p.type === "bucket";
+    const tall =
+      (p.type === "slash" && !p.horizontal) ||
+      p.type === "blast" ||
+      p.type === "bucket";
     const scale = Math.min(w / 875, h / (tall ? 965 : 755), 1.5);
-    const protectedItems = host.querySelectorAll(modal ? "output, #details button" : "strong, #draw");
-    const cy = modal ? Math.min(h * .72, box.bottom - bounds.top + h * .24)
+    const protectedItems = host.querySelectorAll(
+      modal ? "output, #details button" : "strong, #draw",
+    );
+    const cy = modal
+      ? Math.min(h * 0.72, box.bottom - bounds.top + h * 0.24)
       : (box.top + box.bottom) / 2 - bounds.top;
-    const color = ["#30f4e2", "#fc4baa", "#b390ff"][Math.floor(Math.random() * 3)];
-    const hits = plan(p).map(hit => ({ ...hit, ...splat(hit, p) }));
-    const end = Math.max(...hits.map(hit => hit.delay + hit.travel + (hit.fuse || 0)));
+    const color = ["#30f4e2", "#fc4baa", "#b390ff"][
+      Math.floor(Math.random() * 3)
+    ];
+    const hits = plan(p).map((hit) => ({ ...hit, ...splat(hit, p) }));
+    const end = Math.max(
+      ...hits.map((hit) => hit.delay + hit.travel + (hit.fuse || 0)),
+    );
     let id;
     const start = performance.now();
     cancel = () => {
@@ -329,7 +472,11 @@ const weaponInk = (() => {
       const elapsed = Math.max(0, now - start);
       const time = reduced ? end + 380 : elapsed;
       const hold = reduced ? 980 : end + 620;
-      if (!host.isConnected || (modal && !host.open) || elapsed >= hold + (reduced ? 0 : 390)) {
+      if (
+        !host.isConnected ||
+        (modal && !host.open) ||
+        elapsed >= hold + (reduced ? 0 : 390)
+      ) {
         cancel();
         return;
       }
@@ -357,7 +504,7 @@ const weaponInk = (() => {
           impact(ctx, hit, age, color, false);
           if (hit.fuse) {
             ctx.fillStyle = "#fff";
-            ellipse(ctx, hit.x, hit.y, 5 + 3 * Math.cos(age / 51), 12, -.24);
+            ellipse(ctx, hit.x, hit.y, 5 + 3 * Math.cos(age / 51), 12, -0.24);
           }
         }
       }
@@ -366,15 +513,29 @@ const weaponInk = (() => {
         if (t >= 0 && t < 1) projectile(ctx, hit, t, color);
         if (hit.bubble && t >= 1 && t < 2.3) {
           const bounce = (t - 1) / 1.3;
-          projectile(ctx, { ...hit, x: hit.x - 550 * bounce, y: hit.y + 700 * bounce ** 2 - 170 * bounce,
-            radius: 36 + bounce * 68 }, 1, color);
+          projectile(
+            ctx,
+            {
+              ...hit,
+              x: hit.x - 550 * bounce,
+              y: hit.y + 700 * bounce ** 2 - 170 * bounce,
+              radius: 36 + bounce * 68,
+            },
+            1,
+            color,
+          );
         }
       }
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       const area = host.getBoundingClientRect();
       for (const item of protectedItems) {
         const rect = item.getBoundingClientRect();
-        ctx.clearRect(rect.left - area.left - 3, rect.top - area.top - 3, rect.width + 6, rect.height + 6);
+        ctx.clearRect(
+          rect.left - area.left - 3,
+          rect.top - area.top - 3,
+          rect.width + 6,
+          rect.height + 6,
+        );
       }
       id = requestAnimationFrame(frame);
     }

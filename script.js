@@ -194,18 +194,23 @@ function fireWeapon(name, output) {
   if (dive.open && output?.isConnected) {
     weaponInk.play(name, dive, output.nextElementSibling, reduced.matches);
   } else if (!dive.open) {
-    weaponInk.play(name, rollPage, rollPage.querySelector("h2"), reduced.matches);
+    weaponInk.play(
+      name,
+      rollPage,
+      rollPage.querySelector("h2"),
+      reduced.matches,
+    );
   }
 }
 function enableReplay(label) {
   label.setAttribute("role", "button");
   label.tabIndex = 0;
   label.title = "もう一度撃つ";
-  label.onclick = event => {
+  label.onclick = (event) => {
     event.stopPropagation();
     if (!draw.disabled) fireWeapon(label.textContent, label);
   };
-  label.onkeydown = event => {
+  label.onkeydown = (event) => {
     if (event.key === " " || event.key === "Enter") {
       event.preventDefault();
       label.click();
@@ -246,7 +251,7 @@ async function drawWeapon(output) {
   }
   fireWeapon(winner, output);
 }
-draw.onclick = event => {
+draw.onclick = (event) => {
   event.stopPropagation();
   return drawWeapon();
 };
