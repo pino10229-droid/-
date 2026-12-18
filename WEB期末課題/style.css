@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Splatoon";
+  src: url("./fonts/splatoon.ttf") format("truetype");
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -461,4 +467,21 @@ html:has(#dive[open]) {
   z-index: 10;
   pointer-events: auto;
   touch-action: none;
+}
+
+.logo,
+h1,
+h2,
+h3,
+nav,
+button,
+small,
+strong,
+footer,
+#reset-paint,
+#roll strong,
+.enter,
+.enter:hover,
+#details output {
+  font-family: "Splatoon", "Arial Black", "Yu Gothic", sans-serif;
 }
