@@ -1,0 +1,464 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  --ink: #c0ff00;
+  background: #101013;
+}
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  margin: 0;
+  color: white;
+  font:
+    bold 15px Arial,
+    "Yu Gothic",
+    sans-serif;
+  background: radial-gradient(#ffffff12 1px, transparent 1.4px) 0 0/8px 8px;
+}
+canvas,
+header,
+footer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+}
+canvas {
+  height: 100dvh;
+  pointer-events: none;
+}
+header,
+footer {
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4%;
+  background: #101013;
+}
+header {
+  height: 72px;
+  border-bottom: 1px solid #ffffff38;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.logo {
+  font:
+    italic 1000 21px "Arial Black",
+    sans-serif;
+  letter-spacing: -1px;
+}
+nav {
+  display: flex;
+  gap: 3vw;
+  font-size: 13px;
+}
+nav a[aria-current],
+a:hover {
+  color: var(--ink);
+}
+button {
+  background: var(--ink);
+  border: none;
+  font: inherit;
+  color: black;
+  cursor: pointer;
+  padding: 12px 24px;
+  transform: skew(-6deg);
+}
+button:hover {
+  background: white;
+}
+#menu {
+  display: none;
+}
+section {
+  overflow: clip;
+  position: relative;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+section div {
+  transform: rotate(-6deg);
+}
+small,
+strong {
+  display: inline-block;
+  color: black;
+  padding: 6px 14px;
+  letter-spacing: 0.08em;
+  box-shadow:
+    0 0 0 4px #101013,
+    5px 6px #101013;
+  transform: rotate(3deg);
+}
+strong {
+  background: white;
+  font-size: clamp(11px, 2.9vw, 18px);
+  font-weight: 1000;
+}
+small {
+  background: var(--ink);
+  font: 900 clamp(10px, 1.2vw, 16px) Arial;
+}
+h1,
+h2 {
+  font:
+    1000 min(21vw, 28dvh)/0.83 "Arial Black",
+    Impact,
+    sans-serif;
+  letter-spacing: -0.075em;
+  margin: 0.08em 0.07em 0.1em 0;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.095em #101013;
+  text-shadow:
+    0.035em 0.06em #101013,
+    0.06em 0.085em #101013;
+}
+em {
+  color: var(--ink);
+  font-style: normal;
+}
+h2 {
+  position: relative;
+  font-size: min(18vw, 22vh);
+}
+p {
+  line-height: 1.9;
+  text-shadow: 1px 2px 4px black;
+  background: #101013;
+  padding: 8px;
+  transform: rotate(6deg);
+  font-size: clamp(11px, 2.9vw, 15px);
+}
+footer {
+  top: auto;
+  height: 50px;
+  font: 900 12px monospace;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 3px black;
+}
+#reset-paint {
+  width: 9em;
+  padding: 0;
+  height: min(34px, 90%);
+  font:
+    900 clamp(11px, 2.8vw, 13px) "Yu Gothic",
+    sans-serif;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+@media (max-width: 800px) {
+  header {
+    height: 60px;
+  }
+  #menu {
+    display: block;
+    padding: 8px 12px;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #101013;
+    padding: 24px;
+    gap: 24px;
+  }
+  #menu[aria-expanded="true"] + nav {
+    display: grid;
+  }
+}
+@media (max-height: 500px) {
+  header {
+    height: 44px;
+  }
+  footer {
+    height: 28px;
+  }
+  p {
+    margin: 4px;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 17vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media (max-width: 400px) {
+  small {
+    letter-spacing: 0;
+  }
+  .logo {
+    font-size: 18px;
+  }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(#10101333 1px, transparent 1.4px) 0 0/5px 5px;
+}
+main {
+  overflow: clip;
+  position: relative;
+  z-index: 2;
+}
+.logo::before {
+  content: "✸";
+  color: var(--ink);
+  margin-right: 8px;
+}
+.crown,
+.face {
+  position: absolute;
+  filter: drop-shadow(3px 5px #101013);
+  z-index: 1;
+}
+.crown {
+  width: 22%;
+  top: -14%;
+  left: -5%;
+  transform: rotate(-16deg);
+}
+.face {
+  width: 21%;
+  right: -12%;
+  bottom: 14%;
+  transform: rotate(21deg);
+}
+:focus-visible {
+  outline: 3px solid #ff579e;
+  outline-offset: 4px;
+}
+@media (max-width: 600px) {
+  h1 {
+    font-size: 22vw;
+  }
+  .crown {
+    top: -12%;
+  }
+  .face {
+    bottom: 21%;
+    right: -10%;
+  }
+}
+@media (max-height: 500px) {
+  h1 {
+    font-size: min(20vw, 25dvh);
+  }
+  p {
+    padding: 2px;
+  }
+  strong,
+  small {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+}
+
+canvas.hit {
+  inset: auto;
+  translate: -50% -50%;
+  z-index: 5;
+}
+#roll strong {
+  width: 18em;
+  padding-inline: 0.5em;
+  letter-spacing: 0.025em;
+  font-size: min(4vw, 18px, 3.5dvh);
+  line-height: 1.6;
+  transform-origin: center bottom;
+}
+#roll p {
+  width: fit-content;
+  margin: 22px auto 0;
+  padding: 0;
+  background: transparent;
+}
+#draw {
+  display: block;
+  min-width: 13em;
+  box-shadow: 0 0 0 5px #101013;
+}
+#draw:hover {
+  background: #ff875f;
+}
+#draw:disabled {
+  background: #ff9a74;
+  cursor: progress;
+}
+@media (max-height: 500px) {
+  #roll p {
+    margin-top: 14px;
+  }
+  #draw {
+    padding-block: 7px;
+  }
+}
+
+canvas.paint,
+canvas.spray {
+  position: absolute;
+  z-index: -1;
+}
+canvas.paint {
+  height: 100%;
+}
+.enter,
+.enter:hover {
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  letter-spacing: normal;
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  transform: none;
+  background: transparent;
+  font:
+    bold 14px Arial,
+    sans-serif;
+}
+.enter span {
+  position: absolute;
+  right: -8%;
+  bottom: -1%;
+  width: clamp(98px, 11vw, 152px);
+  aspect-ratio: 3 / 2;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  font-size: clamp(15px, 1.6vw, 21px);
+  font-weight: 1000;
+  color: #101013;
+  transform: rotate(12deg);
+}
+.enter svg {
+  position: absolute;
+  width: 100%;
+  inset: 0;
+  z-index: -1;
+  fill: var(--badge);
+  stroke: #101013;
+  stroke-width: 3;
+  filter: drop-shadow(1px 3px #101013);
+}
+.enter:hover span,
+.enter:focus-visible span {
+  scale: 1.08;
+}
+html:has(#dive[open]) {
+  overflow: hidden;
+}
+#dive {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: white;
+  border: none;
+  padding: 0;
+  overflow: hidden;
+}
+#dive::backdrop {
+  background: transparent;
+}
+#dive article {
+  position: relative;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 24px 6vw 60px;
+  background:
+    radial-gradient(#ffffff14 1px, transparent 1.5px) 0 0/7px 7px,
+    radial-gradient(
+      ellipse at 50% 45%,
+      #101013 38%,
+      #101013d9 72%,
+      transparent 145%
+    );
+}
+#surface {
+  background: #101013;
+  color: white;
+  border: 2px solid white;
+}
+#surface:hover {
+  color: var(--ink);
+}
+.inside {
+  max-width: 660px;
+  margin: 7vh auto 0;
+}
+.inside h3 {
+  font-size: clamp(23px, 5vw, 52px);
+  transform: rotate(-3deg);
+  color: var(--ink);
+  text-shadow: 3px 4px #101013;
+  margin: 0 0 36px;
+}
+#details form,
+#details label {
+  display: grid;
+  gap: 12px;
+}
+#details input {
+  width: 100%;
+  font: inherit;
+  padding: 14px;
+  border: none;
+  user-select: text;
+}
+#details button {
+  justify-self: start;
+  margin: 8px 0;
+}
+#details ul {
+  list-style: none;
+  padding: 0;
+}
+#details li {
+  padding: 16px;
+  margin: 12px 0;
+  background: #101013;
+  border-left: 6px solid var(--ink);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+#details a {
+  text-decoration: underline;
+}
+#details output {
+  display: block;
+  font-size: min(5.2vw, 36px);
+  margin-bottom: 16px;
+}
+@media (max-width: 600px) {
+  .enter span {
+    font-size: 13px;
+    width: 82px;
+    right: -9%;
+    bottom: -4%;
+  }
+}
+
+#ink-reset {
+  z-index: 10;
+  pointer-events: auto;
+  touch-action: none;
+}

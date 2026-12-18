@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SPLAT BASE | スプラトゥーン非公式コミュニティ</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#top" class="logo">SPLAT BASE</a
+      ><button id="menu" aria-expanded="false">MENU ＋</button>
+      <nav>
+        <a href="#top">TOP</a><a href="#coach">コーチング</a
+        ><a href="#pair">相方募集</a><a href="#roll">ブキ抽選</a
+        ><a href="#clips">動画共有</a>
+      </nav>
+    </header>
+    <canvas id="back" aria-hidden="true"></canvas>
+    <main>
+      <section id="top">
+        <div>
+          <img class="crown" src="crown.svg" alt="" /><img
+            class="face"
+            src="face.svg"
+            alt=""
+          />
+          <h1>SPLAT<br /><em>BASE</em></h1>
+          <strong>スプラトゥーン 非公式コミュニティ</strong>
+        </div>
+      </section>
+      <section id="coach">
+        <div>
+          <small>01/コーチング</small>
+          <h2>COACH<br /><em>ING!</em></h2>
+          <strong>立ち回りを、一緒に見直そう。</strong>
+          <p>
+            募集例｜ガチエリアの打開を練習したい<br />Sランク・リプレイ添削希望
+          </p>
+        </div>
+      </section>
+      <section id="pair">
+        <div>
+          <small>02/相方募集</small>
+          <h2>FIND A<br /><em>DUO</em></h2>
+          <strong>次のバトル、誰と行く？</strong>
+          <p>
+            募集例｜平日21時からオープンへ！<br />通話なし・初心者歓迎
+          </p>
+        </div>
+      </section>
+      <section id="roll">
+        <div>
+          <small>03/ランダムブキ抽選</small>
+          <h2>BUKI<br /><em>ROLL</em></h2>
+          <strong aria-live="polite">今日のブキは？</strong>
+          <p><button id="draw">ブキを抽選する↻</button></p>
+        </div>
+      </section>
+      <section id="clips">
+        <div>
+          <small>04/動画共有</small>
+          <h2>BEST<br /><em>CLIPS</em></h2>
+          <strong>自慢のプレイを持ち寄ろう。</strong>
+          <p>
+            投稿例｜残り3秒からの逆転ノックアウト<br />ガチヤグラ・00:24
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="dive" aria-labelledby="dive-title">
+      <canvas aria-hidden="true"></canvas>
+      <article>
+        <button id="surface" autofocus>↑ 浮上して戻る</button>
+        <div class="inside">
+          <h3 id="dive-title"></h3>
+          <div id="details"></div>
+        </div>
+      </article>
+    </dialog>
+    <footer>
+      <span>01 / 05</span><a href="#coach">SCROLL↓</a>
+      <button
+        id="reset-paint"
+        title="全ページで自分が塗ったインクを消す"
+        aria-live="polite"
+      >
+        ↺ 塗りリセット
+      </button>
+    </footer>
+  </body>
+</html>
