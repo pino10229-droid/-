@@ -19,7 +19,8 @@
 }
 html {
   scroll-behavior: smooth;
-  --display-font: "イカモドキモドキ", "Splatoon", "Arial Black", "Yu Gothic", sans-serif;
+  --display-font:
+    "イカモドキモドキ", "Splatoon", "Arial Black", "Yu Gothic", sans-serif;
   --ink: #c0ff00;
   background: #101013;
 }
@@ -311,6 +312,8 @@ canvas.hit {
   transform-origin: center bottom;
 }
 #roll p {
+  display: flex;
+  gap: 8px;
   width: fit-content;
   margin: 22px auto 0;
   padding: 0;
@@ -503,4 +506,70 @@ button,
 strong,
 #details output {
   font-family: var(--display-font);
+}
+
+#roll .equip {
+  padding: 8px 13px;
+  box-shadow: 0 0 0 5px #101013;
+}
+.equip:not(:hover) {
+  background: white;
+}
+.equip:hover {
+  background: #ff875f;
+}
+#paint-status,
+#score {
+  position: fixed;
+  right: 4%;
+  bottom: 60px;
+  z-index: 2;
+  pointer-events: none;
+  background: #101013ee;
+  border-left: 5px solid var(--ink);
+  padding: 9px 14px;
+  color: white;
+  font: bold 12px/1.6 var(--display-font);
+  border-radius: 4px;
+}
+#coverage,
+#controls {
+  color: var(--ink);
+}
+#unequip {
+  pointer-events: auto;
+  float: right;
+  margin-left: 12px;
+  padding: 2px 9px;
+}
+#tank {
+  display: block;
+  width: 100%;
+  height: 12px;
+  accent-color: var(--ink);
+  margin: 3px 0;
+}
+#score {
+  z-index: 4;
+  bottom: 50%;
+  right: 50%;
+  translate: 50% 50%;
+  transform: rotate(-5deg);
+  font-size: clamp(15px, 3vw, 28px);
+  white-space: nowrap;
+}
+@media (max-height: 500px), (max-width: 600px) {
+  #paint-status {
+    bottom: 53px;
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+  #roll .equip {
+    padding: 4px 7px;
+  }
+}
+@media (max-height: 500px) {
+  #paint-status {
+    bottom: 30px;
+  }
 }

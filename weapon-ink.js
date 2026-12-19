@@ -277,53 +277,10 @@ const weaponInk = (() => {
     return hits;
   }
 
-  function splat(hit, p) {
-    const explosive = hit.blast || hit.fuse;
-    const round = hit.bubble || (p.rings && p.rings[0] === 2);
-    const path = new Path2D();
-    const dots = [];
-    const arms = (explosive ? 13 : 7) + Math.floor(Math.random() * 5);
-    const step = tau / arms;
-    path.moveTo(0.8, 0);
-    for (let i = 0; i < arms; i++) {
-      const reach = round
-        ? 0.87 + random(0.09)
-        : (explosive ? 1.19 : 0.98) + random(0.43);
-      const a = (i + 0.5) * step;
-      const point = (d, offset) => [
-        d * Math.cos(a + step * offset),
-        d * Math.sin(a + step * offset),
-      ];
-      const thick = 0.19 + random(0.11);
-      const lean = random(0.16);
-      path.bezierCurveTo(
-        ...point(0.79, -0.22),
-        ...point(reach, lean - thick),
-        ...point(reach, lean),
-      );
-      path.bezierCurveTo(
-        ...point(reach, lean + thick),
-        ...point(0.79, 0.22),
-        ...point(0.8, 0.5),
-      );
-      const d = reach + 0.29 + Math.random() * 0.48;
-      const r = 0.033 + Math.random() * 0.095;
-      dots.push({ a, d, r });
-    }
-    path.closePath();
-    const drips = [];
-    if (!round && !hit.fuse && !hit.beam && p.type !== "slash") {
-      const large = hit.radius > 64;
-      const n = large ? 3 : Math.random() < 0.42 ? 1 : 0;
-      for (let i = 0; i < n; i++) {
-        drips.push({
-          offset: random(0.56),
-          length: 0.8 + Math.random() * (large ? 0.62 : 1.14),
-          width: 0.042 + Math.random() * 0.065,
-        });
-      }
-    }
-    return { path, dots, drips };
+  function splashTexture(color) {
+    const tile = createCanvas(384, 384);
+    drawSplash(tile.getContext("2d"), color, 192, 192, 96);
+    return tile;
   }
 
   const ellipse = (ctx, x, y, rx, ry, angle = 0) => {
@@ -386,7 +343,7 @@ const weaponInk = (() => {
   }
 
   function impact(ctx, hit, age, color, explode) {
-    const { x, y, sx = 1, sy = 1, angle = 0, path, dots } = hit;
+    const { x, y, sx = 1, sy = 1, angle = 0, texture } = hit;
     const power = explode ? 70 : hit.radius;
     const t = clamp(age / 215);
     const size =
@@ -400,40 +357,10 @@ const weaponInk = (() => {
       ctx.lineWidth = 11 * (1 - t);
       ctx.stroke();
     }
-    ctx.fillStyle = color;
-    for (const drip of hit.drips) {
-      const flow = clamp((age - 60) / 480);
-      const x = drip.offset * size * sx;
-      const y = size * (0.46 + (drip.length - 0.46) * flow ** 0.65);
-      const r = size * drip.width;
-      ctx.beginPath();
-      ctx.moveTo(x - 2.2 * r, 0);
-      ctx.quadraticCurveTo(x - 0.4 * r, y * 0.67, x - r, y);
-      ctx.arc(x, y, r, Math.PI, 0, true);
-      ctx.quadraticCurveTo(x + 0.4 * r, y * 0.67, x + 2.2 * r, 0);
-      ctx.fill();
-    }
     ctx.rotate(angle);
-    ctx.scale(size * (explode ? 1 : sx), size * (explode ? 1 : sy));
-    ctx.strokeStyle = "#160c3259";
-    ctx.lineWidth = 2.3 / size;
-    ctx.stroke(path);
-    ctx.fill(path);
-    const fly = 1 - (1 - clamp(age / 340)) ** 3;
-    for (const { a, d, r } of dots) {
-      const length = d * fly;
-      ellipse(
-        ctx,
-        Math.cos(a) * length,
-        Math.sin(a) * length + 0.18 * fly ** 3,
-        r * (2.3 - fly),
-        r,
-        a,
-      );
-    }
-    ctx.fillStyle = "#ffffff65";
-    ellipse(ctx, -0.34, -0.49, 0.23, 0.066, -0.57);
-    ellipse(ctx, -0.56, -0.26, 0.055, 0.043);
+    const radius = size * 1.3;
+    ctx.scale(radius * (explode ? 1 : sx), radius * (explode ? 1 : sy));
+    ctx.drawImage(texture, -2, -2, 4, 4);
     ctx.restore();
   }
 
@@ -462,7 +389,7 @@ const weaponInk = (() => {
       p.type === "bucket";
     const scale = Math.min(w / 875, h / (tall ? 965 : 755), 1.5);
     const protectedItems = host.querySelectorAll(
-      modal ? "output, #details button" : "strong, #draw",
+      modal ? "output, #details button" : "strong, #draw, .equip",
     );
     const cy = modal
       ? Math.min(h * 0.72, box.bottom - bounds.top + h * 0.24)
@@ -470,7 +397,10 @@ const weaponInk = (() => {
     const color = ["#30f4e2", "#fc4baa", "#b390ff"][
       Math.floor(Math.random() * 3)
     ];
-    const hits = plan(p).map((hit) => ({ ...hit, ...splat(hit, p) }));
+    const hits = plan(p).map((hit) => ({
+      ...hit,
+      texture: splashTexture(color),
+    }));
     const end = Math.max(
       ...hits.map((hit) => hit.delay + hit.travel + (hit.fuse || 0)),
     );
@@ -554,5 +484,24 @@ const weaponInk = (() => {
     }
     id = requestAnimationFrame(frame);
   }
-  return { play, stop: () => cancel() };
+  function paintShot(ctx, profile, color, charge, index) {
+    const hits = plan(profile);
+    const gun = profile.type === "gun";
+    const scale = profile.type === "beam" ? 0.45 + charge * 0.75 : 1;
+    ctx.scale(scale, scale);
+    for (const hit of gun ? [hits[index % hits.length]] : hits) {
+      if (gun) {
+        hit.x =
+          (profile.dual ? hit.side * 32 : 0) + random(profile.spread * 0.45);
+        hit.y = random(profile.spread * 0.45);
+      }
+      const burst = hit.fuse && charge > 0.8;
+      const radius = Math.min(180, (burst ? 70 : hit.radius) * 1.3);
+      if (burst) drawSplash(ctx, color, hit.x, hit.y, radius);
+      else
+        drawSplash(ctx, color, hit.x, hit.y, radius, hit.sx, hit.sy, hit.angle);
+    }
+  }
+
+  return { play, stop: () => cancel(), lookup, paintShot };
 })();

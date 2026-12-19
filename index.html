@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css" />
     <script defer src="weapon-ink.js"></script>
     <script defer src="script.js"></script>
+    <script defer src="paint-game.js"></script>
   </head>
   <body>
     <header>
@@ -53,7 +54,10 @@
           <small>03/ランダムブキ抽選</small>
           <h2>BUKI<br /><em>ROLL</em></h2>
           <strong aria-live="polite">今日のブキは？</strong>
-          <p><button id="draw">ブキを抽選する↻</button></p>
+          <p>
+            <button id="draw">ブキを抽選する↻</button>
+            <button class="equip" hidden>装備する</button>
+          </p>
         </div>
       </section>
       <section id="clips">
@@ -76,6 +80,21 @@
         </div>
       </article>
     </dialog>
+    <aside id="paint-status" hidden>
+      <div id="loadout" hidden>
+        <button id="unequip">解除</button>
+        <b id="weapon-name"></b>
+        <div id="controls"></div>
+        <progress
+          id="tank"
+          aria-label="インク残量"
+          max="100"
+          value="100"
+        ></progress>
+      </div>
+      <span id="coverage"></span>
+    </aside>
+    <output id="score" hidden></output>
     <footer>
       <span>01 / 05</span><a href="#coach">SCROLL↓</a>
       <button
@@ -91,9 +110,11 @@
       <button class="enter" aria-haspopup="dialog">
         <span>
           <svg viewBox="0 0 150 100" aria-hidden="true">
-            <path d="M29 35C38 27 12 20 21 12S47 30 56 23C62 18 52 6 63 5S72 25 84 21C98 17 107 1 114 10S96 30 114 27C130 24 135 34 125 40C114 49 151 41 147 55S120 51 119 62C118 72 139 79 129 85S106 71 96 77C87 82 99 95 87 95S78 75 65 79C53 84 48 99 38 91S58 72 36 73C17 75 14 65 25 58C33 51 2 59 3 46S23 42 29 35Z"/>
-            <circle cx="138" cy="18" r="5"/>
-            <circle cx="11" cy="77" r="4"/>
+            <path
+              d="M29 35C38 27 12 20 21 12S47 30 56 23C62 18 52 6 63 5S72 25 84 21C98 17 107 1 114 10S96 30 114 27C130 24 135 34 125 40C114 49 151 41 147 55S120 51 119 62C118 72 139 79 129 85S106 71 96 77C87 82 99 95 87 95S78 75 65 79C53 84 48 99 38 91S58 72 36 73C17 75 14 65 25 58C33 51 2 59 3 46S23 42 29 35Z"
+            />
+            <circle cx="138" cy="18" r="5" />
+            <circle cx="11" cy="77" r="4" />
           </svg>潜る ↓</span>
       </button>
     </template>
@@ -102,6 +123,7 @@
       <div>
         <output>今日のブキは？</output>
         <button>ブキを抽選する↻</button>
+        <button class="equip" hidden>装備する</button>
         <h4>抽選履歴</h4>
         <ul aria-live="polite"></ul>
       </div>
@@ -110,7 +132,13 @@
     <template id="post-template">
       <div>
         <form>
-          <label>タイトル<input required maxlength="70" pattern=".*\S.*" placeholder="募集タイトル" /></label>
+          <label
+            >タイトル<input
+              required
+              maxlength="70"
+              pattern=".*\S.*"
+              placeholder="募集タイトル"
+          /></label>
           <label>内容<input required maxlength="160" pattern=".*\S.*" /></label>
           <button>このページに追加</button>
           <div>追加した内容は自分だけに表示され、再読み込みで消えます。</div>

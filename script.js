@@ -13,75 +13,179 @@ document.querySelector("header").addEventListener("click", (e) => {
 });
 
 const weapons = [
-  "スプラシューター", "ヒーローシューター レプリカ", "スプラシューターコラボ",
-  "オーダーシューター レプリカ", "オクタシューター レプリカ", "スプラシューター煌",
-  ".96ガロン", ".96ガロンデコ", ".96ガロン爪",
-  "シャープマーカー", "シャープマーカーネオ", "シャープマーカーGECK",
-  "わかばシューター", "もみじシューター",
-  ".52ガロン", ".52ガロンデコ",
-  "H3リールガン", "H3リールガンD", "H3リールガンSNAK",
-  "L3リールガン", "L3リールガンD", "L3リールガン箔",
-  "N-ZAP85", "N-ZAP89",
-  "ジェットスイーパー", "ジェットスイーパーカスタム", "ジェットスイーパーCOBR",
-  "プライムシューター", "プライムシューターコラボ", "プライムシューターFRZN",
-  "プロモデラーMG", "プロモデラーRG", "プロモデラー彩",
-  "ボールドマーカー", "ボールドマーカーネオ",
-  "ボトルガイザー", "ボトルガイザーフォイル",
-  "スペースシューター", "スペースシューターコラボ",
-  "ダイナモローラー", "ダイナモローラーテスラ", "ダイナモローラー冥",
-  "スプラローラー", "スプラローラーコラボ", "オーダーローラー レプリカ",
-  "ヴァリアブルローラー", "ヴァリアブルローラーフォイル",
-  "カーボンローラー", "カーボンローラーデコ", "カーボンローラーANGL",
-  "ワイドローラー", "ワイドローラーコラボ", "ワイドローラー惑",
-  "リッター4K", "リッター4Kカスタム", "4Kスコープカスタム",
-  "スプラチャージャー", "スプラチャージャーコラボ", "オーダーチャージャー レプリカ", "スプラチャージャーFRST",
+  "スプラシューター",
+  "ヒーローシューター レプリカ",
+  "スプラシューターコラボ",
+  "オーダーシューター レプリカ",
+  "オクタシューター レプリカ",
+  "スプラシューター煌",
+  ".96ガロン",
+  ".96ガロンデコ",
+  ".96ガロン爪",
+  "シャープマーカー",
+  "シャープマーカーネオ",
+  "シャープマーカーGECK",
+  "わかばシューター",
+  "もみじシューター",
+  ".52ガロン",
+  ".52ガロンデコ",
+  "H3リールガン",
+  "H3リールガンD",
+  "H3リールガンSNAK",
+  "L3リールガン",
+  "L3リールガンD",
+  "L3リールガン箔",
+  "N-ZAP85",
+  "N-ZAP89",
+  "ジェットスイーパー",
+  "ジェットスイーパーカスタム",
+  "ジェットスイーパーCOBR",
+  "プライムシューター",
+  "プライムシューターコラボ",
+  "プライムシューターFRZN",
+  "プロモデラーMG",
+  "プロモデラーRG",
+  "プロモデラー彩",
+  "ボールドマーカー",
+  "ボールドマーカーネオ",
+  "ボトルガイザー",
+  "ボトルガイザーフォイル",
+  "スペースシューター",
+  "スペースシューターコラボ",
+  "ダイナモローラー",
+  "ダイナモローラーテスラ",
+  "ダイナモローラー冥",
+  "スプラローラー",
+  "スプラローラーコラボ",
+  "オーダーローラー レプリカ",
+  "ヴァリアブルローラー",
+  "ヴァリアブルローラーフォイル",
+  "カーボンローラー",
+  "カーボンローラーデコ",
+  "カーボンローラーANGL",
+  "ワイドローラー",
+  "ワイドローラーコラボ",
+  "ワイドローラー惑",
+  "リッター4K",
+  "リッター4Kカスタム",
+  "4Kスコープカスタム",
+  "スプラチャージャー",
+  "スプラチャージャーコラボ",
+  "オーダーチャージャー レプリカ",
+  "スプラチャージャーFRST",
   "14式竹筒銃・甲",
-  "スクイックリンα", "スクイックリンβ",
-  "ソイチューバー", "ソイチューバーカスタム",
-  "スプラスコープ", "スプラスコープコラボ", "スプラスコープFRST",
+  "スクイックリンα",
+  "スクイックリンβ",
+  "ソイチューバー",
+  "ソイチューバーカスタム",
+  "スプラスコープ",
+  "スプラスコープコラボ",
+  "スプラスコープFRST",
   "4Kスコープ",
-  "R-PEN/5H", "R-PEN/5B",
+  "R-PEN/5H",
+  "R-PEN/5B",
   "14式竹筒銃・乙",
-  "スクリュースロッシャー", "スクリュースロッシャーネオ",
-  "エクスプロッシャー", "エクスプロッシャーカスタム",
-  "オーバーフロッシャー", "オーバーフロッシャーデコ",
-  "バケットスロッシャー", "バケットスロッシャーデコ", "オーダースロッシャー レプリカ",
-  "ヒッセン", "ヒッセン・ヒュー", "ヒッセンASH",
-  "モップリン", "モップリンD", "モップリン角",
-  "ハイドラント", "ハイドラント圧",
-  "クーゲルシュライバー", "クーゲルシュライバー・ヒュー",
-  "スプラスピナー", "スプラスピナーコラボ", "スプラスピナーPYTN",
-  "ノーチラス47", "ノーチラス79",
-  "バレルスピナー", "バレルスピナーデコ", "オーダースピナー レプリカ",
-  "イグザミナー", "イグザミナー・ヒュー",
+  "スクリュースロッシャー",
+  "スクリュースロッシャーネオ",
+  "エクスプロッシャー",
+  "エクスプロッシャーカスタム",
+  "オーバーフロッシャー",
+  "オーバーフロッシャーデコ",
+  "バケットスロッシャー",
+  "バケットスロッシャーデコ",
+  "オーダースロッシャー レプリカ",
+  "ヒッセン",
+  "ヒッセン・ヒュー",
+  "ヒッセンASH",
+  "モップリン",
+  "モップリンD",
+  "モップリン角",
+  "ハイドラント",
+  "ハイドラント圧",
+  "クーゲルシュライバー",
+  "クーゲルシュライバー・ヒュー",
+  "スプラスピナー",
+  "スプラスピナーコラボ",
+  "スプラスピナーPYTN",
+  "ノーチラス47",
+  "ノーチラス79",
+  "バレルスピナー",
+  "バレルスピナーデコ",
+  "オーダースピナー レプリカ",
+  "イグザミナー",
+  "イグザミナー・ヒュー",
   "ハイドラントカスタム",
   "ロングブラスター",
-  "ホットブラスター", "ホットブラスターカスタム", "ホットブラスター艶",
-  "クラッシュブラスター", "クラッシュブラスターネオ",
-  "Rブラスターエリート", "Rブラスターエリートデコ", "RブラスターエリートWNTR",
-  "ノヴァブラスター", "ノヴァブラスターネオ", "オーダーブラスター レプリカ",
-  "ラピッドブラスター", "ラピッドブラスターデコ",
-  "S-BLAST92", "S-BLAST91",
+  "ホットブラスター",
+  "ホットブラスターカスタム",
+  "ホットブラスター艶",
+  "クラッシュブラスター",
+  "クラッシュブラスターネオ",
+  "Rブラスターエリート",
+  "Rブラスターエリートデコ",
+  "RブラスターエリートWNTR",
+  "ノヴァブラスター",
+  "ノヴァブラスターネオ",
+  "オーダーブラスター レプリカ",
+  "ラピッドブラスター",
+  "ラピッドブラスターデコ",
+  "S-BLAST92",
+  "S-BLAST91",
   "ロングブラスターカスタム",
-  "パブロ", "パブロ・ヒュー",
-  "ホクサイ", "ホクサイ・ヒュー", "オーダーブラシ レプリカ", "ホクサイ彗",
-  "フィンセント", "フィンセント・ヒュー", "フィンセントBRNZ",
-  "ケルビン525", "ケルビン525デコ",
-  "クアッドホッパーブラック", "クアッドホッパーホワイト",
-  "スパッタリー", "スパッタリー・ヒュー", "スパッタリーOWL",
-  "スプラマニューバー", "スプラマニューバーコラボ", "オーダーマニューバー レプリカ", "スプラマニューバー耀",
-  "デュアルスイーパー", "デュアルスイーパーカスタム", "デュアルスイーパー蹄",
-  "ガエンFF", "ガエンFFカスタム",
-  "スパイガジェット", "スパイガジェットソレーラ", "スパイガジェット繚",
-  "キャンピングシェルター", "キャンピングシェルターソレーラ", "キャンピングシェルターCREM",
-  "パラシェルター", "パラシェルターソレーラ", "オーダーパラシェルター レプリカ",
-  "24式張替傘・甲", "24式張替傘・乙",
-  "トライストリンガー", "トライストリンガーコラボ", "オーダーストリンガー レプリカ", "トライストリンガー燈",
-  "LACT-450", "LACT-450デコ", "LACT-450MILK",
-  "フルイドV", "フルイドVカスタム",
-  "ドライブワイパー", "ドライブワイパーデコ", "ドライブワイパーRUST",
-  "ジムワイパー", "ジムワイパー・ヒュー", "オーダーワイパー レプリカ", "ジムワイパー封",
-  "デンタルワイパーミント", "デンタルワイパースミ",
+  "パブロ",
+  "パブロ・ヒュー",
+  "ホクサイ",
+  "ホクサイ・ヒュー",
+  "オーダーブラシ レプリカ",
+  "ホクサイ彗",
+  "フィンセント",
+  "フィンセント・ヒュー",
+  "フィンセントBRNZ",
+  "ケルビン525",
+  "ケルビン525デコ",
+  "クアッドホッパーブラック",
+  "クアッドホッパーホワイト",
+  "スパッタリー",
+  "スパッタリー・ヒュー",
+  "スパッタリーOWL",
+  "スプラマニューバー",
+  "スプラマニューバーコラボ",
+  "オーダーマニューバー レプリカ",
+  "スプラマニューバー耀",
+  "デュアルスイーパー",
+  "デュアルスイーパーカスタム",
+  "デュアルスイーパー蹄",
+  "ガエンFF",
+  "ガエンFFカスタム",
+  "スパイガジェット",
+  "スパイガジェットソレーラ",
+  "スパイガジェット繚",
+  "キャンピングシェルター",
+  "キャンピングシェルターソレーラ",
+  "キャンピングシェルターCREM",
+  "パラシェルター",
+  "パラシェルターソレーラ",
+  "オーダーパラシェルター レプリカ",
+  "24式張替傘・甲",
+  "24式張替傘・乙",
+  "トライストリンガー",
+  "トライストリンガーコラボ",
+  "オーダーストリンガー レプリカ",
+  "トライストリンガー燈",
+  "LACT-450",
+  "LACT-450デコ",
+  "LACT-450MILK",
+  "フルイドV",
+  "フルイドVカスタム",
+  "ドライブワイパー",
+  "ドライブワイパーデコ",
+  "ドライブワイパーRUST",
+  "ジムワイパー",
+  "ジムワイパー・ヒュー",
+  "オーダーワイパー レプリカ",
+  "ジムワイパー封",
+  "デンタルワイパーミント",
+  "デンタルワイパースミ",
 ];
 
 const rollPage = document.querySelector("#roll");
@@ -119,6 +223,8 @@ async function drawWeapon(output) {
   const choices = weapons.filter((name) => name !== previous);
   const winner = choices[Math.floor(Math.random() * choices.length)];
   draw.disabled = true;
+  for (const button of document.querySelectorAll(".equip"))
+    button.disabled = true;
   draw.textContent = "抽選中…↻";
   result.setAttribute("aria-busy", "true");
   let index = weapons.indexOf(winner);
@@ -133,6 +239,8 @@ async function drawWeapon(output) {
   result.setAttribute("aria-busy", "false");
   draw.textContent = "もう一度抽選↻";
   draw.disabled = false;
+  for (const button of document.querySelectorAll(".equip"))
+    button.disabled = false;
   if (!reduced.matches) {
     result.animate(
       [{ scale: ".8" }, { scale: "1.22", offset: 0.35 }, { scale: "1" }],
@@ -140,9 +248,11 @@ async function drawWeapon(output) {
     );
   }
   enableReplay(result);
+  offerWeapon(rollPage, winner);
   if (output) {
     output.textContent = winner;
     enableReplay(output);
+    offerWeapon(output.parentElement, winner);
   }
   fireWeapon(winner, output);
 }
@@ -338,11 +448,14 @@ function pourInk() {
 resetPaint.onclick = async (event) => {
   event.stopPropagation();
   if (resetPaint.disabled) return;
+  endDrag();
+  finishRound();
   clearTimeout(resetTimer);
   resetPaint.disabled = true;
   resetPaint.textContent = "リセット中…";
   if (reduced.matches) clearPaint();
   else await pourInk();
+  showScore();
   resetPaint.disabled = false;
   resetPaint.textContent = "✓ リセット完了";
   resetTimer = setTimeout(
@@ -371,21 +484,26 @@ function stamp(mark, x, y, size) {
       0,
       0,
     );
-    brush.drawImage(mark, x - rect.left - size / 2, top, size, size);
+    const left = x - rect.left - size / 2;
+    brush.drawImage(mark, left, top, size, size);
+    trackPaint(page, mark, rect, left, top, size);
   }
 }
 
 function burstAt(x, y, color) {
   const mark = createCanvas(256, 256);
-  mark.className = "hit";
-  mark.style.left = x + "px";
-  mark.style.top = y + scrollY + "px";
   const size = 90 + Math.floor(Math.random() * 91);
-  mark.style.width = mark.style.height = size + "px";
-  const ink = mark.getContext("2d");
-  ink.translate(128, 128);
+  drawSplash(mark.getContext("2d"), color, 128, 128, 65);
+  showMark(mark, x, y, size);
+}
+
+function drawSplash(ink, color, x, y, radius, sx = 1, sy = 1, angle = 0) {
+  ink.save();
+  ink.translate(x, y);
+  ink.rotate(angle);
+  ink.scale(sx, sy);
   ink.rotate(Math.random() * Math.PI * 2);
-  ink.scale(65, 46 + Math.random() * 19);
+  ink.scale(radius, radius * ((46 + Math.random() * 19) / 65));
   ink.fillStyle = color;
   const arms = 7 + Math.floor(Math.random() * 12);
   ink.fill(makeSplash(Math.random() * Math.PI * 2, arms));
@@ -404,8 +522,16 @@ function burstAt(x, y, color) {
     );
     ink.fill();
   }
+  ink.restore();
+}
+
+function showMark(mark, x, y, size) {
   stamp(mark, x, y, size);
   if (reduced.matches) return;
+  mark.className = "hit";
+  mark.style.left = x + "px";
+  mark.style.top = y + scrollY + "px";
+  mark.style.width = mark.style.height = size + "px";
   mark.classList.add("spray");
   main.append(mark);
   const effect = mark.animate(
@@ -457,11 +583,15 @@ function inkAt(layer, x, y) {
 }
 
 document.addEventListener("click", (event) => {
-  if (event.detail) sprayAt(event.clientX, event.clientY);
+  if (!equipped && event.detail) sprayAt(event.clientX, event.clientY);
 });
 
 function sprayAt(x, y) {
   if (resetPaint.disabled) return;
+  burstAt(x, y, pickInk(x, y));
+}
+
+function pickInk(x, y) {
   const page = pages[Math.floor((scrollY + y) / height)];
   const layer = paintLayers.get(page);
   const background = (layer && inkAt(layer, x, y)) || inkAt(canvas, x, y);
@@ -471,7 +601,7 @@ function sprayAt(x, y) {
     const hit = inkAt(hits[i], x, y);
     if (hit) choices = choices.filter((color) => color !== hit);
   }
-  burstAt(x, y, choices[Math.floor(Math.random() * choices.length)]);
+  return choices[Math.floor(Math.random() * choices.length)];
 }
 const scenes = new Map();
 const easeOut = (t) => 1 - (1 - t) ** 3;
@@ -604,13 +734,17 @@ let dragged = false;
 document.addEventListener("pointerdown", (event) => {
   dragged = false;
   if (
-    event.pointerType !== "mouse" ||
+    (event.pointerType !== "mouse" && !equipped) ||
+    !event.isPrimary ||
+    resetPaint.disabled ||
     event.button !== 0 ||
     !main.contains(event.target) ||
     event.target.closest("a, button:not(.enter), [role='button']")
   )
     return;
+  if (equipped && event.target.closest("button")) return;
   drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  if (equipped) startFiring(drag);
 });
 main.addEventListener("dragstart", (event) => {
   if (drag) event.preventDefault();
@@ -619,6 +753,7 @@ window.addEventListener("pointermove", (event) => {
   if (!drag || event.pointerId !== drag.id) return;
   if (!(event.buttons & 1)) return endDrag();
   const { clientX: x, clientY: y, timeStamp: time } = event;
+  if (equipped) return moveAim(x, y);
   if (!dragged) {
     if (Math.hypot(x - drag.x, y - drag.y) < 5) return;
     dragged = true;
@@ -633,8 +768,10 @@ window.addEventListener("pointermove", (event) => {
     drag.lastDrop = { x, y, time };
   }
 });
-function endDrag() {
-  if (!drag) return;
+function endDrag(event) {
+  if (!drag || (event?.pointerId != null && event.pointerId !== drag.id))
+    return;
+  if (equipped) stopFiring(event?.type === "pointerup");
   if (main.hasPointerCapture(drag.id)) main.releasePointerCapture(drag.id);
   drag = null;
 }
@@ -698,9 +835,10 @@ function createPostBoard(page) {
     body.pattern = "https://([a-zA-Z0-9]+\\.)*(youtube\\.com|youtu\\.be)/.+";
     body.parentElement.firstChild.textContent = "YouTubeのURL";
   } else {
-    body.placeholder = page.id === "coach"
-      ? "ウデマエ・練習したいこと"
-      : "時間帯・通話の有無など";
+    body.placeholder =
+      page.id === "coach"
+        ? "ウデマエ・練習したいこと"
+        : "時間帯・通話の有無など";
   }
   form.onsubmit = (event) => {
     event.preventDefault();
@@ -724,6 +862,7 @@ let origin,
   busy = false;
 const pool = makeSplash(1.3, 13);
 function transition(opening) {
+  endDrag();
   weaponInk.stop();
   busy = true;
   const brush = water.getContext("2d");
@@ -788,6 +927,9 @@ pages.slice(1).forEach((page) => {
     document.querySelector("#dive-title").textContent = label;
     board ??= page.id === "roll" ? createRollBoard() : createPostBoard(page);
     details.replaceChildren(board);
+    if (page === rollPage && board.querySelector(".equip").dataset.weapon) {
+      offerWeapon(board, board.querySelector("output").textContent);
+    }
     dive.showModal();
     panel.scrollTop = 0;
     transition(true);
