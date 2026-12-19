@@ -7,6 +7,7 @@ const masks = new Map();
 let equipped = null;
 let shotTimer, refillTimer, scoreTimer, coverageTimer;
 
+// 塗り率を軽く計算できるよう、縮小した画像にも塗り跡を記録する
 function trackPaint(page, mark, rect, left, top, size) {
   if (!masks.has(page)) {
     const mask = createCanvas(256, 160);
@@ -18,6 +19,7 @@ function trackPaint(page, mark, rect, left, top, size) {
   coverageTimer ??= setTimeout(updateCoverage, 120);
 }
 
+// 全ページの塗り面積を集計し、割合を表示する
 function updateCoverage() {
   clearTimeout(coverageTimer);
   coverageTimer = null;
@@ -33,6 +35,7 @@ function updateCoverage() {
   return fraction;
 }
 
+// リセット直前の塗り率を得点に変え、計測と残量を初期化する
 function finishRound() {
   const fraction = updateCoverage();
   score.textContent =
@@ -47,12 +50,14 @@ function finishRound() {
   updateCoverage();
 }
 
+// リセット完了後に得点を一定時間表示する
 function showScore() {
   score.hidden = false;
   clearTimeout(scoreTimer);
   scoreTimer = setTimeout(() => (score.hidden = true), 3500);
 }
 
+// 抽選結果のブキを装備ボタンに紐付ける
 function offerWeapon(container, name) {
   const button = container.querySelector(".equip");
   button.hidden = false;
@@ -67,6 +72,7 @@ function offerWeapon(container, name) {
   button.textContent = equipped?.name === name ? "装備中" : "装備する";
 }
 
+// ブキの装備・解除に合わせて操作案内とボタンを更新する
 function equip(name) {
   endDrag();
   const profile = name && weaponInk.lookup(name);
@@ -82,11 +88,13 @@ function equip(name) {
   updateCoverage();
 }
 
+// 装備を解除して通常のインクに戻す
 document.querySelector("#unequip").onclick = (event) => {
   event.stopPropagation();
   equip(null);
 };
 
+// 装備中のブキに合わせた操作方法を返す
 function hint() {
   const { type, charge } = equipped.profile;
   if (type === "fan") return "クリックで振る ・ ドラッグで塗る";
@@ -94,6 +102,7 @@ function hint() {
   return "長押しで連射";
 }
 
+// 残量が足りる場合だけインクを消費する
 function useInk(amount) {
   if (tank.value < amount) {
     controls.textContent = "インク不足 ・ 離して回復";
@@ -103,6 +112,7 @@ function useInk(amount) {
   return true;
 }
 
+// ブキに応じて連射やチャージを始める
 function startFiring(aim) {
   clearInterval(refillTimer);
   main.setPointerCapture(aim.id);
@@ -120,6 +130,7 @@ function startFiring(aim) {
     return;
   }
   const interval = frames ? (frames * 1000) / 60 : type === "blast" ? 540 : 380;
+  // インクが続く間、一定間隔で射撃を繰り返す
   function repeat() {
     if (shoot(1)) shotTimer = setTimeout(repeat, interval);
   }
@@ -132,6 +143,7 @@ function startFiring(aim) {
   } else repeat();
 }
 
+// 射撃1回分のインクを消費し、照準位置に塗り跡を残す
 function shoot(charge) {
   const { profile } = equipped;
   const gun = profile.type === "gun";
@@ -147,6 +159,7 @@ function shoot(charge) {
   return true;
 }
 
+// 照準を動かし、ローラーやフデなら移動経路を塗る
 function moveAim(x, y) {
   const { profile } = equipped;
   if (profile.type === "fan") {
@@ -176,6 +189,7 @@ function moveAim(x, y) {
   drag.y = y;
 }
 
+// 射撃を止め、必要なら離した瞬間に発射してインク回復を始める
 function stopFiring(released) {
   clearTimeout(shotTimer);
   if (released && !drag.rolled && !drag.index) {

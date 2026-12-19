@@ -1,9 +1,12 @@
+// ブキの射撃設定と、ガチャ・装備時の描画処理をまとめる
 const weaponInk = (() => {
   const profiles = [];
+  // ブキ名の先頭部分と射撃パターンを対応付ける
   const register = (names, type, options) => {
     const prefixes = names.split("|");
     profiles.push({ prefixes, type, ...options });
   };
+  // 連射間隔や弾のばらつきを登録する
   const gun = (names, frames, radius, spread, count, extra = {}) =>
     register(names, "gun", { frames, radius, spread, count, ...extra });
   gun(
@@ -27,6 +30,7 @@ const weaponInk = (() => {
   gun("ボトルガイザー", 7, 32, 43, 7, { first: true });
   gun("スペースシューター", 6, 31, 55, 9);
 
+  // 左右交互に撃つマニューバーの設定を登録する
   const dual = (names, frames, radius, spread, count) =>
     gun(names, frames, radius, spread, count, { dual: true });
   dual("ケルビン525", 9, 38, 35, 6);
@@ -36,6 +40,7 @@ const weaponInk = (() => {
   dual("デュアルスイーパー", 6, 30, 29, 8);
   dual("ガエンFF", 8, 34, 20, 6);
 
+  // チャージ後に連射するスピナーの設定を登録する
   const spin = (
     names,
     charge,
@@ -52,6 +57,7 @@ const weaponInk = (() => {
   spin("バレルスピナー|オーダースピナー", 340, 33, 30, 16);
   spin("イグザミナー", 390, 32, 42, 19, 3);
 
+  // チャージャーの溜め時間や弾の大きさを登録する
   const sniper = (names, charge, radius, count = 1) =>
     register(names, "beam", { charge, radius, count });
   sniper("リッター4K|4Kスコープ", 530, 86);
@@ -61,6 +67,7 @@ const weaponInk = (() => {
   sniper("ソイチューバー", 465, 68);
   sniper("R-PEN/", 360, 34, 5);
 
+  // ローラーやフデの振り幅と振る回数を登録する
   const fan = (names, count, reach, radius, charge, swings = 1) =>
     register(names, "fan", { count, reach, radius, charge, swings });
   fan("ダイナモローラー", 18, 306, 52, 380);
@@ -72,6 +79,7 @@ const weaponInk = (() => {
   fan("ホクサイ|オーダーブラシ", 5, 195, 48, 50, 2);
   fan("フィンセント", 8, 249, 54, 210, 2);
 
+  // ブラスターの爆発範囲や着弾までの時間を登録する
   const blast = (names, radius, travel, count = 1) =>
     register(names, "blast", { radius, travel, count });
   blast("ロングブラスター", 139, 290);
@@ -125,12 +133,16 @@ const weaponInk = (() => {
   register("スクリュースロッシャー", "spiral", { radius: 80 });
 
   const tau = Math.PI * 2;
+  // ゼロを中心に正負のランダムな値を返す
   const random = (n) => (Math.random() * 2 - 1) * n;
+  // アニメーションの進み具合を0〜1に収める
   const clamp = (t) => Math.max(0, Math.min(1, t));
+  // ブキ名に一致する射撃設定を探す
   const lookup = (name) =>
     profiles.find((p) => p.prefixes.some((prefix) => name.startsWith(prefix)));
 
   const patterns = {
+    // 連射の間隔と各弾のばらつきを決める
     gun(fire, profile) {
       const { count, radius, charge = 0, dual, frames } = profile;
       let at = charge;
@@ -153,6 +165,7 @@ const weaponInk = (() => {
         at += ((first ? 9 : tight ? 5 : frames) * 1000) / 60;
       }
     },
+    // チャージ後に直線状の弾を撃つ
     beam(fire, { count, radius, charge = 0 }) {
       for (let i = 0; i < count; i++) {
         fire(
@@ -164,6 +177,7 @@ const weaponInk = (() => {
         );
       }
     },
+    // ローラーやフデを振った方向に扇状に飛ばす
     fan(fire, { count, radius, charge = 0, reach, swings }) {
       for (let j = 0; j < swings; j++) {
         const side = j % 2 ? -1 : 1;
@@ -189,6 +203,7 @@ const weaponInk = (() => {
         }
       }
     },
+    // シェルターの散弾を中心とその周囲に配置する
     pellets(fire, { rings, reach }) {
       fire(0, 0, 0, 39);
       rings.forEach((num, ring) => {
@@ -201,6 +216,7 @@ const weaponInk = (() => {
         }
       });
     },
+    // 弓の矢を横に並べ、爆発までの時間を設定する
     arrow(fire, { count, charge = 0, reach }) {
       for (let i = 0; i < count; i++) {
         const u = (2 * i) / (count - 1) - 1;
@@ -212,6 +228,7 @@ const weaponInk = (() => {
         });
       }
     },
+    // ワイパーの斬撃を縦または横に並べる
     slash(fire, { radius, charge = 0, reach, horizontal }) {
       for (let i = -3; i <= 3; i++) {
         const u = i / 3,
@@ -229,6 +246,7 @@ const weaponInk = (() => {
         );
       }
     },
+    // バケツから放物線を描いて飛ぶインクを配置する
     bucket(fire, { count }) {
       for (let i = 0; i < count; i++) {
         const offset = i - (count - 1) / 2;
@@ -247,6 +265,7 @@ const weaponInk = (() => {
         );
       }
     },
+    // 泡を時間差で4つ飛ばす
     bubble(fire) {
       for (let i = 0; i < 4; i++)
         fire(i * 83, i * 79 - 118, 35 * Math.cos(i * 2), 32, {
@@ -255,9 +274,11 @@ const weaponInk = (() => {
           arc: 105,
         });
     },
+    // 回転しながら飛ぶ弾を設定する
     spiral(fire, { radius }) {
       fire(0, 0, 0, radius, { spin: true, travel: 335, arc: 95 });
     },
+    // ブラスターの爆発位置と発射間隔を決める
     blast(fire, { count, radius, travel, lob }) {
       for (let i = 0; i < count; i++)
         fire(i * 333, (i - (count - 1) / 2) * 149, 0, radius, {
@@ -268,8 +289,10 @@ const weaponInk = (() => {
     },
   };
 
+  // ブキの設定から一連の射撃データを作る
   function plan(p) {
     const hits = [];
+    // 発射時刻や着弾位置などを1発分追加する
     function fire(delay, x, y, radius, attrs = {}) {
       hits.push({ delay, x, y, radius, travel: 155, side: 1, ...attrs });
     }
@@ -277,22 +300,26 @@ const weaponInk = (() => {
     return hits;
   }
 
+  // 着弾ごとに飛沫を一度だけ描き、再生中の形を固定する
   function splashTexture(color) {
     const tile = createCanvas(384, 384);
     drawSplash(tile.getContext("2d"), color, 192, 192, 96);
     return tile;
   }
 
+  // 泡や光の表現に使う楕円を塗りつぶす
   const ellipse = (ctx, x, y, rx, ry, angle = 0) => {
     ctx.beginPath();
     ctx.ellipse(x, y, rx, ry, angle, 0, tau);
     ctx.fill();
   };
 
+  // 飛んでいる弾とその軌跡を描く
   function projectile(ctx, hit, t, color) {
     const { x, y, side, arc = 0, beam, bubble, spin } = hit;
     const startX = 275 * side;
     const startY = 405;
+    // 飛行の進み具合から弾の座標を求める
     const point = (s) => [
       x + (startX - x) * (1 - s),
       y + (startY - y) * (1 - s) - arc * 4 * s * (1 - s),
@@ -342,6 +369,7 @@ const weaponInk = (() => {
     ctx.restore();
   }
 
+  // 着弾からの時間に合わせてインクや爆発を広げる
   function impact(ctx, hit, age, color, explode) {
     const { x, y, sx = 1, sy = 1, angle = 0, texture } = hit;
     const power = explode ? 70 : hit.radius;
@@ -365,6 +393,7 @@ const weaponInk = (() => {
   }
 
   let cancel = () => {};
+  // ガチャ結果の表示位置に合わせて射撃演出を始める
   function play(name, host, anchor, reduced) {
     cancel();
     const p = lookup(name);
@@ -406,11 +435,13 @@ const weaponInk = (() => {
     );
     let id;
     const start = performance.now();
+    // 再生を止めて演出用のキャンバスを取り除く
     cancel = () => {
       cancelAnimationFrame(id);
       canvas.remove();
       cancel = () => {};
     };
+    // チャージ、飛行、着弾を時刻に合わせて描き直す
     function frame(now) {
       const elapsed = Math.max(0, now - start);
       const time = reduced ? end + 380 : elapsed;
@@ -484,6 +515,7 @@ const weaponInk = (() => {
     }
     id = requestAnimationFrame(frame);
   }
+  // 装備中のブキの弾や飛沫を塗り跡用の画像に描く
   function paintShot(ctx, profile, color, charge, index) {
     const hits = plan(profile);
     const gun = profile.type === "gun";

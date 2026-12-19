@@ -2,11 +2,13 @@ const colors = ["#dcff00", "#aa71ff", "#23ede7", "#ff6941", "#dcff00"];
 const pages = [...document.querySelectorAll("section")];
 const links = [...document.querySelectorAll("nav a")];
 const menu = document.querySelector("#menu");
+// スマホ用メニューの開閉とボタン表示を切り替える
 menu.onclick = () => {
   const open = menu.getAttribute("aria-expanded") !== "true";
   menu.setAttribute("aria-expanded", open);
   menu.textContent = open ? "CLOSE ×" : "MENU ＋";
 };
+// リンクを選んだらメニューを閉じる
 document.querySelector("header").addEventListener("click", (e) => {
   if (e.target.closest("a") && menu.getAttribute("aria-expanded") === "true")
     menu.click();
@@ -192,6 +194,7 @@ const rollPage = document.querySelector("#roll");
 const result = rollPage.querySelector("strong");
 const draw = document.querySelector("#draw");
 
+// 抽選した場所に合わせて射撃演出を再生する
 function fireWeapon(name, output) {
   if (dive.open && !output?.isConnected) return;
   const host = dive.open ? dive : rollPage;
@@ -201,6 +204,7 @@ function fireWeapon(name, output) {
   weaponInk.play(name, host, anchor, reduced.matches);
 }
 
+// ブキ名をクリックまたはキー操作で再射撃できるようにする
 function enableReplay(label) {
   label.setAttribute("role", "button");
   label.tabIndex = 0;
@@ -216,6 +220,7 @@ function enableReplay(label) {
     }
   };
 }
+// 前回と違うブキを抽選し、結果と装備ボタンを更新する
 async function drawWeapon(output) {
   if (draw.disabled) return;
   weaponInk.stop();
@@ -256,6 +261,7 @@ async function drawWeapon(output) {
   }
   fireWeapon(winner, output);
 }
+// メイン画面からブキ抽選を始める
 draw.onclick = (event) => {
   event.stopPropagation();
   return drawWeapon();
@@ -270,6 +276,7 @@ let width,
   current = -1,
   pending = false;
 
+// 突起の数と向きからインクの輪郭を作る
 function makeSplash(seed, arms) {
   const path = new Path2D();
   path.arc(0, 0, 0.57, 0, Math.PI * 2);
@@ -293,6 +300,7 @@ const shots = [
   { x: -0.22, y: -0.17, size: 0.25, accent: true },
   { x: 0.23, y: 0.16, size: 0.26 },
 ];
+// 背景に飛ばすインクの数、位置、形をランダムに決める
 function createShots() {
   const count = 3 + Math.floor(Math.random() * 3);
   const impacts = shots.slice(0, count).map((shot, i) => {
@@ -321,6 +329,7 @@ function createShots() {
 const paintLayers = new Map();
 const resetPaint = document.querySelector("#reset-paint");
 let resetTimer;
+// 射撃演出を止めて全ページの塗り跡を消す
 function clearPaint() {
   weaponInk.stop();
   document.querySelectorAll("canvas.spray").forEach((mark) => mark.remove());
@@ -328,6 +337,7 @@ function clearPaint() {
   paintLayers.clear();
 }
 
+// 指定サイズの描画用キャンバスを作る
 function createCanvas(width, height) {
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -336,6 +346,7 @@ function createCanvas(width, height) {
   return canvas;
 }
 
+// リセット時に画面を覆うインクの模様を作る
 function resetTexture(w, h) {
   const size = Math.round(Math.min(160, Math.max(72, Math.min(w, h) * 0.19)));
   const tile = createCanvas(size, size);
@@ -382,6 +393,7 @@ function resetTexture(w, h) {
   return texture;
 }
 
+// 画面を上からインクで覆い、塗り跡を消してから流し切る
 function pourInk() {
   const w = innerWidth;
   const h = innerHeight;
@@ -395,6 +407,7 @@ function pourInk() {
   const outgoing = Math.random() * Math.PI * 2;
   document.body.append(sheet);
 
+  // 波を重ねて流れるインクの不規則な縁を描く
   function edge(progress, seed, reverse) {
     const center = (h + 4 * amplitude + 4) * progress - 2 * amplitude - 2;
     const steps = Math.ceil(w / 3);
@@ -414,6 +427,7 @@ function pourInk() {
   return new Promise((resolve) => {
     let start;
     let cleared = false;
+    // 経過時間に合わせてインクが覆う範囲を更新する
     function frame(now) {
       start ??= now;
       const elapsed = reduced.matches
@@ -445,6 +459,7 @@ function pourInk() {
   });
 }
 
+// 塗りを集計し、リセット後にスコアを表示する
 resetPaint.onclick = async (event) => {
   event.stopPropagation();
   if (resetPaint.disabled) return;
@@ -463,6 +478,7 @@ resetPaint.onclick = async (event) => {
     1000,
   );
 };
+// 着弾した範囲をページごとに描き、塗り率の計測にも反映する
 function stamp(mark, x, y, size) {
   for (const page of pages) {
     const rect = page.getBoundingClientRect();
@@ -490,6 +506,7 @@ function stamp(mark, x, y, size) {
   }
 }
 
+// 通常クリック用にランダムな大きさのインクを作る
 function burstAt(x, y, color) {
   const mark = createCanvas(256, 256);
   const size = 90 + Math.floor(Math.random() * 91);
@@ -497,6 +514,7 @@ function burstAt(x, y, color) {
   showMark(mark, x, y, size);
 }
 
+// 通常射撃・装備・ガチャ共通のインクと飛沫を描く
 function drawSplash(ink, color, x, y, radius, sx = 1, sy = 1, angle = 0) {
   ink.save();
   ink.translate(x, y);
@@ -525,6 +543,7 @@ function drawSplash(ink, color, x, y, radius, sx = 1, sy = 1, angle = 0) {
   ink.restore();
 }
 
+// 塗り跡を残し、その上で着弾のアニメーションを再生する
 function showMark(mark, x, y, size) {
   stamp(mark, x, y, size);
   if (reduced.matches) return;
@@ -558,6 +577,7 @@ const palette = clickColors.map((color) => ({
   rgb: [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)),
 }));
 
+// 指定位置の色に最も近いインク色を調べる
 function inkAt(layer, x, y) {
   const rect = layer.getBoundingClientRect();
   if (x < rect.left || x >= rect.right || y < rect.top || y >= rect.bottom)
@@ -582,15 +602,18 @@ function inkAt(layer, x, y) {
   return closest;
 }
 
+// ブキ未装備時のクリックでインクを撃つ
 document.addEventListener("click", (event) => {
   if (!equipped && event.detail) sprayAt(event.clientX, event.clientY);
 });
 
+// リセット中を除き、指定位置に通常のインクを飛ばす
 function sprayAt(x, y) {
   if (resetPaint.disabled) return;
   burstAt(x, y, pickInk(x, y));
 }
 
+// すでにその場所にあるインクと違う色を選ぶ
 function pickInk(x, y) {
   const page = pages[Math.floor((scrollY + y) / height)];
   const layer = paintLayers.get(page);
@@ -604,8 +627,10 @@ function pickInk(x, y) {
   return choices[Math.floor(Math.random() * choices.length)];
 }
 const scenes = new Map();
+// 動きが終わりに近づくほどゆっくりになるようにする
 const easeOut = (t) => 1 - (1 - t) ** 3;
 
+// 各ページの背景にインクが飛んで広がる様子を描く
 function paint(index, center, elapsed, impacts) {
   const span = Math.min(width, height * 1.48);
   impacts.forEach(
@@ -663,6 +688,7 @@ function paint(index, center, elapsed, impacts) {
     },
   );
 }
+// スクロール位置に合わせて背景とページ表示を更新する
 function render() {
   pending = false;
   const pos = Math.max(0, Math.min(pages.length - 1, scrollY / height));
@@ -710,10 +736,12 @@ function render() {
     if (elapsed < 710) schedule();
   });
 }
+// 連続したスクロールの描画を次のフレームにまとめる
 function schedule() {
   if (!pending) requestAnimationFrame(render);
   pending = true;
 }
+// 画面サイズと解像度に合わせて背景を描き直す
 function resize() {
   width = document.documentElement.clientWidth;
   height = pages[0].getBoundingClientRect().height;
@@ -731,6 +759,7 @@ resize();
 const main = document.querySelector("main");
 let drag = null;
 let dragged = false;
+// 押した位置を記録し、装備中なら射撃を始める
 document.addEventListener("pointerdown", (event) => {
   dragged = false;
   if (
@@ -746,9 +775,11 @@ document.addEventListener("pointerdown", (event) => {
   drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
   if (equipped) startFiring(drag);
 });
+// 塗っている間はブラウザ標準のドラッグを防ぐ
 main.addEventListener("dragstart", (event) => {
   if (drag) event.preventDefault();
 });
+// ポインターに照準を合わせ、未装備なら移動に沿って塗る
 window.addEventListener("pointermove", (event) => {
   if (!drag || event.pointerId !== drag.id) return;
   if (!(event.buttons & 1)) return endDrag();
@@ -768,6 +799,7 @@ window.addEventListener("pointermove", (event) => {
     drag.lastDrop = { x, y, time };
   }
 });
+// ドラッグや射撃を終了し、ポインターの捕捉を解除する
 function endDrag(event) {
   if (!drag || (event?.pointerId != null && event.pointerId !== drag.id))
     return;
@@ -778,6 +810,7 @@ function endDrag(event) {
 window.addEventListener("pointerup", endDrag);
 window.addEventListener("pointercancel", endDrag);
 window.addEventListener("blur", endDrag);
+// ドラッグ直後のクリックで誤操作が起きるのを防ぐ
 document.addEventListener(
   "click",
   (event) => {
@@ -795,10 +828,12 @@ const water = dive.querySelector("canvas");
 const panel = dive.querySelector("article");
 const details = document.querySelector("#details");
 
+// 指定したHTMLテンプレートの中身を複製する
 function cloneTemplate(id) {
   return document.getElementById(id).content.firstElementChild.cloneNode(true);
 }
 
+// 投稿や抽選結果をリストの先頭に追加する
 function addRow(list, text) {
   const row = document.createElement("li");
   row.textContent = text;
@@ -806,6 +841,7 @@ function addRow(list, text) {
   return row;
 }
 
+// 詳細画面のブキ抽選と履歴を準備する
 function createRollBoard() {
   const board = cloneTemplate("roll-template");
   const list = board.querySelector("ul");
@@ -822,6 +858,7 @@ function createRollBoard() {
   return board;
 }
 
+// 募集・動画共有のページに合わせて投稿フォームを作る
 function createPostBoard(page) {
   const board = cloneTemplate("post-template");
   const list = board.querySelector("ul");
@@ -840,6 +877,7 @@ function createPostBoard(page) {
         ? "ウデマエ・練習したいこと"
         : "時間帯・通話の有無など";
   }
+  // 入力内容を投稿一覧に追加してフォームを空にする
   form.onsubmit = (event) => {
     event.preventDefault();
     const row = addRow(list, title.value.trim());
@@ -861,6 +899,7 @@ function createPostBoard(page) {
 let origin,
   busy = false;
 const pool = makeSplash(1.3, 13);
+// インクに潜る演出と浮上する演出を切り替える
 function transition(opening) {
   endDrag();
   weaponInk.stop();
@@ -871,6 +910,7 @@ function transition(opening) {
   const start = performance.now();
   const radius = Math.hypot(w, h) * 1.85;
   const color = dive.style.getPropertyValue("--ink");
+  // インクの広がりに合わせて詳細画面の表示範囲を変える
   function frame(now) {
     const progress = reduced.matches ? 1 : Math.min(1, (now - start) / 760);
     const t = opening ? progress : 1 - progress;
@@ -918,6 +958,7 @@ pages.slice(1).forEach((page) => {
   const enter = cloneTemplate("enter-template");
   enter.setAttribute("aria-label", label + "を開く");
   heading.append(enter);
+  // 選んだページの詳細を開き、潜る演出を始める
   enter.onclick = (event) => {
     event.stopPropagation();
     if (busy || dive.open) return;
@@ -935,10 +976,12 @@ pages.slice(1).forEach((page) => {
     transition(true);
   };
 });
+// 演出中でなければ浮上して詳細画面を閉じる
 function surface() {
   if (!busy) transition(false);
 }
 document.querySelector("#surface").onclick = surface;
+// Escキーでも浮上の演出を通して閉じる
 dive.addEventListener("cancel", (event) => {
   event.preventDefault();
   surface();
