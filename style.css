@@ -19,6 +19,7 @@
 }
 html {
   scroll-behavior: smooth;
+  --display-font: "イカモドキモドキ", "Splatoon", "Arial Black", "Yu Gothic", sans-serif;
   --ink: #c0ff00;
   background: #101013;
 }
@@ -64,9 +65,7 @@ a {
   text-decoration: none;
 }
 .logo {
-  font:
-    1000 21px "Arial Black",
-    sans-serif;
+  font: 1000 21px var(--display-font);
   letter-spacing: 0;
 }
 nav {
@@ -122,14 +121,11 @@ strong {
 }
 small {
   background: var(--ink);
-  font: 900 clamp(10px, 1.2vw, 16px) Arial;
+  font: 900 clamp(10px, 1.2vw, 16px) var(--display-font);
 }
 h1,
 h2 {
-  font:
-    1000 min(21vw, 27dvh)/0.93 "Arial Black",
-    Impact,
-    sans-serif;
+  font: 1000 min(21vw, 27dvh)/0.93 var(--display-font);
   letter-spacing: -0.018em;
   margin: 0.08em 0.07em 0.1em 0;
   paint-order: stroke fill;
@@ -145,16 +141,20 @@ em {
 h2 {
   position: relative;
   --heading-size: min(18vw, 22vh);
+  --badge: #ffdf29;
   --label-offset: 1.25;
   font-size: var(--heading-size);
 }
 #pair h2 {
+  --badge: #ff71be;
   --label-offset: 1.17;
 }
 #roll h2 {
+  --badge: #45edff;
   --label-offset: 1.45;
 }
 #clips h2 {
+  --badge: #ff8058;
   --label-offset: 1.61;
 }
 p {
@@ -168,7 +168,7 @@ p {
 footer {
   top: auto;
   height: 50px;
-  font: 900 12px monospace;
+  font: 900 12px var(--display-font);
   letter-spacing: 2px;
   text-shadow: 1px 1px 3px black;
 }
@@ -176,9 +176,7 @@ footer {
   width: 9em;
   padding: 0;
   height: min(34px, 90%);
-  font:
-    900 clamp(11px, 2.8vw, 13px) "Yu Gothic",
-    sans-serif;
+  font: 900 clamp(11px, 2.8vw, 13px) var(--display-font);
   border-radius: 6px;
   white-space: nowrap;
 }
@@ -357,9 +355,7 @@ canvas.paint {
   padding: 0;
   transform: none;
   background: transparent;
-  font:
-    bold 14px Arial,
-    sans-serif;
+  font: bold 14px var(--display-font);
 }
 .enter span {
   position: absolute;
@@ -501,20 +497,10 @@ canvas.weapon-ink {
   cursor: pointer;
 }
 
-.logo,
-h1,
-h2,
 h3,
 nav,
 button,
-small,
 strong,
-footer,
-#reset-paint,
-#roll strong,
-.enter,
-.enter:hover,
 #details output {
-  font-family:
-    "イカモドキモドキ", "Splatoon", "Arial Black", "Yu Gothic", sans-serif;
+  font-family: var(--display-font);
 }

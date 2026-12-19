@@ -10,23 +10,22 @@
   </head>
   <body>
     <header>
-      <a href="#top" class="logo">SPLAT BASE</a
-      ><button id="menu" aria-expanded="false">MENU ＋</button>
+      <a href="#top" class="logo">SPLAT BASE</a>
+      <button id="menu" aria-expanded="false">MENU ＋</button>
       <nav>
-        <a href="#top">TOP</a><a href="#coach">コーチング</a
-        ><a href="#pair">相方募集</a><a href="#roll">ブキ抽選</a
-        ><a href="#clips">動画共有</a>
+        <a href="#top">TOP</a>
+        <a href="#coach">コーチング</a>
+        <a href="#pair">相方募集</a>
+        <a href="#roll">ブキ抽選</a>
+        <a href="#clips">動画共有</a>
       </nav>
     </header>
     <canvas id="back" aria-hidden="true"></canvas>
     <main>
       <section id="top">
         <div>
-          <img class="crown" src="crown.svg" alt="" /><img
-            class="face"
-            src="face.svg"
-            alt=""
-          />
+          <img class="crown" src="crown.svg" alt="" />
+          <img class="face" src="face.svg" alt="" />
           <h1>SPLAT<br /><em>BASE</em></h1>
           <strong>スプラトゥーン 非公式コミュニティ</strong>
         </div>
@@ -87,5 +86,37 @@
         ↺ 塗りリセット
       </button>
     </footer>
+
+    <template id="enter-template">
+      <button class="enter" aria-haspopup="dialog">
+        <span>
+          <svg viewBox="0 0 150 100" aria-hidden="true">
+            <path d="M29 35C38 27 12 20 21 12S47 30 56 23C62 18 52 6 63 5S72 25 84 21C98 17 107 1 114 10S96 30 114 27C130 24 135 34 125 40C114 49 151 41 147 55S120 51 119 62C118 72 139 79 129 85S106 71 96 77C87 82 99 95 87 95S78 75 65 79C53 84 48 99 38 91S58 72 36 73C17 75 14 65 25 58C33 51 2 59 3 46S23 42 29 35Z"/>
+            <circle cx="138" cy="18" r="5"/>
+            <circle cx="11" cy="77" r="4"/>
+          </svg>潜る ↓</span>
+      </button>
+    </template>
+
+    <template id="roll-template">
+      <div>
+        <output>今日のブキは？</output>
+        <button>ブキを抽選する↻</button>
+        <h4>抽選履歴</h4>
+        <ul aria-live="polite"></ul>
+      </div>
+    </template>
+
+    <template id="post-template">
+      <div>
+        <form>
+          <label>タイトル<input required maxlength="70" pattern=".*\S.*" placeholder="募集タイトル" /></label>
+          <label>内容<input required maxlength="160" pattern=".*\S.*" /></label>
+          <button>このページに追加</button>
+          <div>追加した内容は自分だけに表示され、再読み込みで消えます。</div>
+        </form>
+        <ul aria-live="polite"></ul>
+      </div>
+    </template>
   </body>
 </html>

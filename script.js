@@ -13,195 +13,90 @@ document.querySelector("header").addEventListener("click", (e) => {
 });
 
 const weapons = [
-  "スプラシューター",
-  "ヒーローシューター レプリカ",
-  "スプラシューターコラボ",
-  "オーダーシューター レプリカ",
-  "オクタシューター レプリカ",
-  "スプラシューター煌",
-  ".96ガロン",
-  ".96ガロンデコ",
-  ".96ガロン爪",
-  "シャープマーカー",
-  "シャープマーカーネオ",
-  "シャープマーカーGECK",
-  "わかばシューター",
-  "もみじシューター",
-  ".52ガロン",
-  ".52ガロンデコ",
-  "H3リールガン",
-  "H3リールガンD",
-  "H3リールガンSNAK",
-  "L3リールガン",
-  "L3リールガンD",
-  "L3リールガン箔",
-  "N-ZAP85",
-  "N-ZAP89",
-  "ジェットスイーパー",
-  "ジェットスイーパーカスタム",
-  "ジェットスイーパーCOBR",
-  "プライムシューター",
-  "プライムシューターコラボ",
-  "プライムシューターFRZN",
-  "プロモデラーMG",
-  "プロモデラーRG",
-  "プロモデラー彩",
-  "ボールドマーカー",
-  "ボールドマーカーネオ",
-  "ボトルガイザー",
-  "ボトルガイザーフォイル",
-  "スペースシューター",
-  "スペースシューターコラボ",
-  "ダイナモローラー",
-  "ダイナモローラーテスラ",
-  "ダイナモローラー冥",
-  "スプラローラー",
-  "スプラローラーコラボ",
-  "オーダーローラー レプリカ",
-  "ヴァリアブルローラー",
-  "ヴァリアブルローラーフォイル",
-  "カーボンローラー",
-  "カーボンローラーデコ",
-  "カーボンローラーANGL",
-  "ワイドローラー",
-  "ワイドローラーコラボ",
-  "ワイドローラー惑",
-  "リッター4K",
-  "リッター4Kカスタム",
-  "4Kスコープカスタム",
-  "スプラチャージャー",
-  "スプラチャージャーコラボ",
-  "オーダーチャージャー レプリカ",
-  "スプラチャージャーFRST",
+  "スプラシューター", "ヒーローシューター レプリカ", "スプラシューターコラボ",
+  "オーダーシューター レプリカ", "オクタシューター レプリカ", "スプラシューター煌",
+  ".96ガロン", ".96ガロンデコ", ".96ガロン爪",
+  "シャープマーカー", "シャープマーカーネオ", "シャープマーカーGECK",
+  "わかばシューター", "もみじシューター",
+  ".52ガロン", ".52ガロンデコ",
+  "H3リールガン", "H3リールガンD", "H3リールガンSNAK",
+  "L3リールガン", "L3リールガンD", "L3リールガン箔",
+  "N-ZAP85", "N-ZAP89",
+  "ジェットスイーパー", "ジェットスイーパーカスタム", "ジェットスイーパーCOBR",
+  "プライムシューター", "プライムシューターコラボ", "プライムシューターFRZN",
+  "プロモデラーMG", "プロモデラーRG", "プロモデラー彩",
+  "ボールドマーカー", "ボールドマーカーネオ",
+  "ボトルガイザー", "ボトルガイザーフォイル",
+  "スペースシューター", "スペースシューターコラボ",
+  "ダイナモローラー", "ダイナモローラーテスラ", "ダイナモローラー冥",
+  "スプラローラー", "スプラローラーコラボ", "オーダーローラー レプリカ",
+  "ヴァリアブルローラー", "ヴァリアブルローラーフォイル",
+  "カーボンローラー", "カーボンローラーデコ", "カーボンローラーANGL",
+  "ワイドローラー", "ワイドローラーコラボ", "ワイドローラー惑",
+  "リッター4K", "リッター4Kカスタム", "4Kスコープカスタム",
+  "スプラチャージャー", "スプラチャージャーコラボ", "オーダーチャージャー レプリカ", "スプラチャージャーFRST",
   "14式竹筒銃・甲",
-  "スクイックリンα",
-  "スクイックリンβ",
-  "ソイチューバー",
-  "ソイチューバーカスタム",
-  "スプラスコープ",
-  "スプラスコープコラボ",
-  "スプラスコープFRST",
+  "スクイックリンα", "スクイックリンβ",
+  "ソイチューバー", "ソイチューバーカスタム",
+  "スプラスコープ", "スプラスコープコラボ", "スプラスコープFRST",
   "4Kスコープ",
-  "R-PEN/5H",
-  "R-PEN/5B",
+  "R-PEN/5H", "R-PEN/5B",
   "14式竹筒銃・乙",
-  "スクリュースロッシャー",
-  "スクリュースロッシャーネオ",
-  "エクスプロッシャー",
-  "エクスプロッシャーカスタム",
-  "オーバーフロッシャー",
-  "オーバーフロッシャーデコ",
-  "バケットスロッシャー",
-  "バケットスロッシャーデコ",
-  "オーダースロッシャー レプリカ",
-  "ヒッセン",
-  "ヒッセン・ヒュー",
-  "ヒッセンASH",
-  "モップリン",
-  "モップリンD",
-  "モップリン角",
-  "ハイドラント",
-  "ハイドラント圧",
-  "クーゲルシュライバー",
-  "クーゲルシュライバー・ヒュー",
-  "スプラスピナー",
-  "スプラスピナーコラボ",
-  "スプラスピナーPYTN",
-  "ノーチラス47",
-  "ノーチラス79",
-  "バレルスピナー",
-  "バレルスピナーデコ",
-  "オーダースピナー レプリカ",
-  "イグザミナー",
-  "イグザミナー・ヒュー",
+  "スクリュースロッシャー", "スクリュースロッシャーネオ",
+  "エクスプロッシャー", "エクスプロッシャーカスタム",
+  "オーバーフロッシャー", "オーバーフロッシャーデコ",
+  "バケットスロッシャー", "バケットスロッシャーデコ", "オーダースロッシャー レプリカ",
+  "ヒッセン", "ヒッセン・ヒュー", "ヒッセンASH",
+  "モップリン", "モップリンD", "モップリン角",
+  "ハイドラント", "ハイドラント圧",
+  "クーゲルシュライバー", "クーゲルシュライバー・ヒュー",
+  "スプラスピナー", "スプラスピナーコラボ", "スプラスピナーPYTN",
+  "ノーチラス47", "ノーチラス79",
+  "バレルスピナー", "バレルスピナーデコ", "オーダースピナー レプリカ",
+  "イグザミナー", "イグザミナー・ヒュー",
   "ハイドラントカスタム",
   "ロングブラスター",
-  "ホットブラスター",
-  "ホットブラスターカスタム",
-  "ホットブラスター艶",
-  "クラッシュブラスター",
-  "クラッシュブラスターネオ",
-  "Rブラスターエリート",
-  "Rブラスターエリートデコ",
-  "RブラスターエリートWNTR",
-  "ノヴァブラスター",
-  "ノヴァブラスターネオ",
-  "オーダーブラスター レプリカ",
-  "ラピッドブラスター",
-  "ラピッドブラスターデコ",
-  "S-BLAST92",
-  "S-BLAST91",
+  "ホットブラスター", "ホットブラスターカスタム", "ホットブラスター艶",
+  "クラッシュブラスター", "クラッシュブラスターネオ",
+  "Rブラスターエリート", "Rブラスターエリートデコ", "RブラスターエリートWNTR",
+  "ノヴァブラスター", "ノヴァブラスターネオ", "オーダーブラスター レプリカ",
+  "ラピッドブラスター", "ラピッドブラスターデコ",
+  "S-BLAST92", "S-BLAST91",
   "ロングブラスターカスタム",
-  "パブロ",
-  "パブロ・ヒュー",
-  "ホクサイ",
-  "ホクサイ・ヒュー",
-  "オーダーブラシ レプリカ",
-  "ホクサイ彗",
-  "フィンセント",
-  "フィンセント・ヒュー",
-  "フィンセントBRNZ",
-  "ケルビン525",
-  "ケルビン525デコ",
-  "クアッドホッパーブラック",
-  "クアッドホッパーホワイト",
-  "スパッタリー",
-  "スパッタリー・ヒュー",
-  "スパッタリーOWL",
-  "スプラマニューバー",
-  "スプラマニューバーコラボ",
-  "オーダーマニューバー レプリカ",
-  "スプラマニューバー耀",
-  "デュアルスイーパー",
-  "デュアルスイーパーカスタム",
-  "デュアルスイーパー蹄",
-  "ガエンFF",
-  "ガエンFFカスタム",
-  "スパイガジェット",
-  "スパイガジェットソレーラ",
-  "スパイガジェット繚",
-  "キャンピングシェルター",
-  "キャンピングシェルターソレーラ",
-  "キャンピングシェルターCREM",
-  "パラシェルター",
-  "パラシェルターソレーラ",
-  "オーダーパラシェルター レプリカ",
-  "24式張替傘・甲",
-  "24式張替傘・乙",
-  "トライストリンガー",
-  "トライストリンガーコラボ",
-  "オーダーストリンガー レプリカ",
-  "トライストリンガー燈",
-  "LACT-450",
-  "LACT-450デコ",
-  "LACT-450MILK",
-  "フルイドV",
-  "フルイドVカスタム",
-  "ドライブワイパー",
-  "ドライブワイパーデコ",
-  "ドライブワイパーRUST",
-  "ジムワイパー",
-  "ジムワイパー・ヒュー",
-  "オーダーワイパー レプリカ",
-  "ジムワイパー封",
-  "デンタルワイパーミント",
-  "デンタルワイパースミ",
+  "パブロ", "パブロ・ヒュー",
+  "ホクサイ", "ホクサイ・ヒュー", "オーダーブラシ レプリカ", "ホクサイ彗",
+  "フィンセント", "フィンセント・ヒュー", "フィンセントBRNZ",
+  "ケルビン525", "ケルビン525デコ",
+  "クアッドホッパーブラック", "クアッドホッパーホワイト",
+  "スパッタリー", "スパッタリー・ヒュー", "スパッタリーOWL",
+  "スプラマニューバー", "スプラマニューバーコラボ", "オーダーマニューバー レプリカ", "スプラマニューバー耀",
+  "デュアルスイーパー", "デュアルスイーパーカスタム", "デュアルスイーパー蹄",
+  "ガエンFF", "ガエンFFカスタム",
+  "スパイガジェット", "スパイガジェットソレーラ", "スパイガジェット繚",
+  "キャンピングシェルター", "キャンピングシェルターソレーラ", "キャンピングシェルターCREM",
+  "パラシェルター", "パラシェルターソレーラ", "オーダーパラシェルター レプリカ",
+  "24式張替傘・甲", "24式張替傘・乙",
+  "トライストリンガー", "トライストリンガーコラボ", "オーダーストリンガー レプリカ", "トライストリンガー燈",
+  "LACT-450", "LACT-450デコ", "LACT-450MILK",
+  "フルイドV", "フルイドVカスタム",
+  "ドライブワイパー", "ドライブワイパーデコ", "ドライブワイパーRUST",
+  "ジムワイパー", "ジムワイパー・ヒュー", "オーダーワイパー レプリカ", "ジムワイパー封",
+  "デンタルワイパーミント", "デンタルワイパースミ",
 ];
-const result = document.querySelector("#roll strong");
-const draw = document.querySelector("#draw");
+
 const rollPage = document.querySelector("#roll");
+const result = rollPage.querySelector("strong");
+const draw = document.querySelector("#draw");
+
 function fireWeapon(name, output) {
-  if (dive.open && output?.isConnected) {
-    weaponInk.play(name, dive, output.nextElementSibling, reduced.matches);
-  } else if (!dive.open) {
-    weaponInk.play(
-      name,
-      rollPage,
-      rollPage.querySelector("h2"),
-      reduced.matches,
-    );
-  }
+  if (dive.open && !output?.isConnected) return;
+  const host = dive.open ? dive : rollPage;
+  const anchor = dive.open
+    ? output.nextElementSibling
+    : rollPage.querySelector("h2");
+  weaponInk.play(name, host, anchor, reduced.matches);
 }
+
 function enableReplay(label) {
   label.setAttribute("role", "button");
   label.tabIndex = 0;
@@ -323,10 +218,17 @@ function clearPaint() {
   paintLayers.clear();
 }
 
+function createCanvas(width, height) {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  canvas.setAttribute("aria-hidden", "true");
+  return canvas;
+}
+
 function resetTexture(w, h) {
-  const tile = document.createElement("canvas");
   const size = Math.round(Math.min(160, Math.max(72, Math.min(w, h) * 0.19)));
-  tile.width = tile.height = size;
+  const tile = createCanvas(size, size);
   const ink = tile.getContext("2d");
   ink.scale(size / 160, size / 160);
   ink.fillStyle = colors[current];
@@ -355,9 +257,7 @@ function resetTexture(w, h) {
       ink.restore();
     }
   }
-  const texture = document.createElement("canvas");
-  texture.width = w;
-  texture.height = h;
+  const texture = createCanvas(w, h);
   const ctx = texture.getContext("2d");
   const pattern = ctx.createPattern(tile, "repeat");
   pattern.setTransform(new DOMMatrix().rotate(-13));
@@ -373,11 +273,10 @@ function resetTexture(w, h) {
 }
 
 function pourInk() {
-  const sheet = document.createElement("canvas");
+  const w = innerWidth;
+  const h = innerHeight;
+  const sheet = createCanvas(w, h);
   sheet.id = "ink-reset";
-  sheet.setAttribute("aria-hidden", "true");
-  const w = (sheet.width = innerWidth);
-  const h = (sheet.height = innerHeight);
   const brush = sheet.getContext("2d");
   const texture = resetTexture(w, h);
   const amplitude = Math.min(h * 0.04, w * 0.045);
@@ -458,11 +357,8 @@ function stamp(mark, x, y, size) {
     if (top >= rect.height || top + size <= 0) continue;
     let layer = paintLayers.get(page);
     if (!layer) {
-      layer = document.createElement("canvas");
+      layer = createCanvas(Math.round(rect.width), Math.round(rect.height));
       layer.className = "paint";
-      layer.setAttribute("aria-hidden", "true");
-      layer.width = Math.round(rect.width);
-      layer.height = Math.round(rect.height);
       page.append(layer);
       paintLayers.set(page, layer);
     }
@@ -480,10 +376,8 @@ function stamp(mark, x, y, size) {
 }
 
 function burstAt(x, y, color) {
-  const mark = document.createElement("canvas");
-  mark.width = mark.height = 256;
+  const mark = createCanvas(256, 256);
   mark.className = "hit";
-  mark.setAttribute("aria-hidden", "true");
   mark.style.left = x + "px";
   mark.style.top = y + scrollY + "px";
   const size = 90 + Math.floor(Math.random() * 91);
@@ -763,67 +657,66 @@ const dive = document.querySelector("#dive");
 const water = dive.querySelector("canvas");
 const panel = dive.querySelector("article");
 const details = document.querySelector("#details");
-const boards = new Map();
-function createBoard(page) {
-  const board = document.createElement("div");
-  const list = document.createElement("ul");
-  list.setAttribute("aria-live", "polite");
-  function addRow(text) {
-    const row = document.createElement("li");
-    row.textContent = text;
-    list.prepend(row);
-    return row;
-  }
-  if (page.id === "roll") {
-    board.innerHTML =
-      "<output>今日のブキは？</output><button>ブキを抽選する↻</button><h4>抽選履歴</h4>";
-    const button = board.querySelector("button");
-    button.onclick = async () => {
-      if (draw.disabled) return;
-      button.disabled = true;
-      const output = board.querySelector("output");
-      output.textContent = "抽選中…";
-      await drawWeapon(output);
-      addRow(result.textContent);
-      button.disabled = false;
-    };
+
+function cloneTemplate(id) {
+  return document.getElementById(id).content.firstElementChild.cloneNode(true);
+}
+
+function addRow(list, text) {
+  const row = document.createElement("li");
+  row.textContent = text;
+  list.prepend(row);
+  return row;
+}
+
+function createRollBoard() {
+  const board = cloneTemplate("roll-template");
+  const list = board.querySelector("ul");
+  const output = board.querySelector("output");
+  const button = board.querySelector("button");
+  button.onclick = async () => {
+    if (draw.disabled) return;
+    button.disabled = true;
+    output.textContent = "抽選中…";
+    await drawWeapon(output);
+    addRow(list, result.textContent);
+    button.disabled = false;
+  };
+  return board;
+}
+
+function createPostBoard(page) {
+  const board = cloneTemplate("post-template");
+  const list = board.querySelector("ul");
+  const form = board.querySelector("form");
+  const [title, body] = form.querySelectorAll("input");
+  const video = page.id === "clips";
+  if (video) {
+    title.placeholder = "プレイの見どころ";
+    body.type = "url";
+    body.placeholder = "https://youtu.be/…";
+    body.pattern = "https://([a-zA-Z0-9]+\\.)*(youtube\\.com|youtu\\.be)/.+";
+    body.parentElement.firstChild.textContent = "YouTubeのURL";
   } else {
-    const video = page.id === "clips";
-    const form = document.createElement("form");
-    form.innerHTML =
-      '<label>タイトル<input required maxlength="70" pattern=".*\\S.*"></label>' +
-      '<label>内容<input required maxlength="160" pattern=".*\\S.*"></label>' +
-      "<button>このページに追加</button><div>追加した内容は自分だけに表示され、再読み込みで消えます。</div>";
-    const [title, body] = form.querySelectorAll("input");
-    title.placeholder = video ? "プレイの見どころ" : "募集タイトル";
-    body.placeholder =
-      page.id === "coach"
-        ? "ウデマエ・練習したいこと"
-        : "時間帯・通話の有無など";
-    if (video) {
-      body.type = "url";
-      body.placeholder = "https://youtu.be/…";
-      body.pattern = "https://([a-zA-Z0-9]+\\.)*(youtube\\.com|youtu\\.be)/.+";
-      body.parentElement.firstChild.textContent = "YouTubeのURL";
-    }
-    form.onsubmit = (event) => {
-      event.preventDefault();
-      const row = addRow(title.value.trim());
-      row.append(document.createElement("br"));
-      if (video) {
-        const link = document.createElement("a");
-        link.href = body.value;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "YouTubeで見る ↗";
-        row.append(link);
-      } else row.append(body.value.trim());
-      form.reset();
-    };
-    board.append(form);
-    addRow(page.querySelector("p").innerText);
+    body.placeholder = page.id === "coach"
+      ? "ウデマエ・練習したいこと"
+      : "時間帯・通話の有無など";
   }
-  board.append(list);
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    const row = addRow(list, title.value.trim());
+    row.append(document.createElement("br"));
+    if (video) {
+      const link = document.createElement("a");
+      link.href = body.value;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "YouTubeで見る ↗";
+      row.append(link);
+    } else row.append(body.value.trim());
+    form.reset();
+  };
+  addRow(list, page.querySelector("p").innerText);
   return board;
 }
 
@@ -882,24 +775,9 @@ function transition(opening) {
 pages.slice(1).forEach((page) => {
   const heading = page.querySelector("h2");
   const label = page.querySelector("small").textContent;
-  const enter = document.createElement("button");
-  enter.className = "enter";
-  enter.style.setProperty(
-    "--badge",
-    {
-      coach: "#ffdf29",
-      pair: "#ff71be",
-      roll: "#45edff",
-      clips: "#ff8058",
-    }[page.id],
-  );
-  enter.innerHTML = `<span>
-    <svg viewBox="0 0 150 100" aria-hidden="true">
-      <path d="M29 35C38 27 12 20 21 12S47 30 56 23C62 18 52 6 63 5S72 25 84 21C98 17 107 1 114 10S96 30 114 27C130 24 135 34 125 40C114 49 151 41 147 55S120 51 119 62C118 72 139 79 129 85S106 71 96 77C87 82 99 95 87 95S78 75 65 79C53 84 48 99 38 91S58 72 36 73C17 75 14 65 25 58C33 51 2 59 3 46S23 42 29 35Z"/>
-      <circle cx="138" cy="18" r="5"/><circle cx="11" cy="77" r="4"/>
-    </svg>潜る ↓</span>`;
+  let board;
+  const enter = cloneTemplate("enter-template");
   enter.setAttribute("aria-label", label + "を開く");
-  enter.setAttribute("aria-haspopup", "dialog");
   heading.append(enter);
   enter.onclick = (event) => {
     event.stopPropagation();
@@ -908,8 +786,8 @@ pages.slice(1).forEach((page) => {
     origin = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
     dive.style.setProperty("--ink", page.style.getPropertyValue("--ink"));
     document.querySelector("#dive-title").textContent = label;
-    if (!boards.has(page)) boards.set(page, createBoard(page));
-    details.replaceChildren(boards.get(page));
+    board ??= page.id === "roll" ? createRollBoard() : createPostBoard(page);
+    details.replaceChildren(board);
     dive.showModal();
     panel.scrollTop = 0;
     transition(true);

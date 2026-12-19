@@ -130,33 +130,30 @@ const weaponInk = (() => {
   const lookup = (name) =>
     profiles.find((p) => p.prefixes.some((prefix) => name.startsWith(prefix)));
 
-  function plan(p) {
-    const hits = [];
-    function fire(delay, x, y, radius, attrs = {}) {
-      hits.push({ delay, x, y, radius, travel: 155, side: 1, ...attrs });
-    }
-    const { type, count, radius, charge = 0, reach } = p;
-    if (type === "gun") {
+  const patterns = {
+    gun(fire, profile) {
+      const { count, radius, charge = 0, dual, frames } = profile;
       let at = charge;
       for (let i = 0; i < count; i++) {
         const side = i % 2 ? 1 : -1;
-        const tight = p.shift && i >= 9;
-        const spread = tight ? 9 : p.spread;
+        const tight = profile.shift && i >= 9;
+        const spread = tight ? 9 : profile.spread;
         const sweep = i / (count - 1) - 0.5;
-        const x = p.dual
+        const x = dual
           ? side * 100 + sweep * 65
           : sweep * (count === 3 ? 145 : 285);
-        const first = p.first && !i;
+        const first = profile.first && !i;
         fire(
           at,
           x + (first ? 0 : random(spread)),
           -sweep * 68 + (first ? 0 : random(spread)),
           first ? 46 : radius,
-          { side: p.dual ? side : 1 },
+          { side: dual ? side : 1 },
         );
-        at += ((first ? 9 : tight ? 5 : p.frames) * 1000) / 60;
+        at += ((first ? 9 : tight ? 5 : frames) * 1000) / 60;
       }
-    } else if (type === "beam") {
+    },
+    beam(fire, { count, radius, charge = 0 }) {
       for (let i = 0; i < count; i++) {
         fire(
           charge + i * 160,
@@ -166,14 +163,15 @@ const weaponInk = (() => {
           { travel: 70, beam: true, sy: 1.22 },
         );
       }
-    } else if (type === "fan") {
-      for (let j = 0; j < p.swings; j++) {
+    },
+    fan(fire, { count, radius, charge = 0, reach, swings }) {
+      for (let j = 0; j < swings; j++) {
         const side = j % 2 ? -1 : 1;
-        const brush = p.swings > 1;
+        const brush = swings > 1;
         for (let i = 0; i < count; i++) {
           const u = (2 * i) / (count - 1) - 1;
           const y = brush
-            ? (j - (p.swings - 1) / 2) * 68 + u * side * 48
+            ? (j - (swings - 1) / 2) * 68 + u * side * 48
             : u * u * 54 - 24;
           fire(
             charge + j * 215 + (u + 1) * (brush ? 54 : 12),
@@ -190,9 +188,10 @@ const weaponInk = (() => {
           );
         }
       }
-    } else if (type === "pellets") {
+    },
+    pellets(fire, { rings, reach }) {
       fire(0, 0, 0, 39);
-      p.rings.forEach((num, ring) => {
+      rings.forEach((num, ring) => {
         for (let i = 0; i < num; i++) {
           const a = (tau * i) / num + ring * 0.72 + random(0.11);
           const d = reach * (ring ? 1 : 0.54);
@@ -201,7 +200,8 @@ const weaponInk = (() => {
           });
         }
       });
-    } else if (type === "arrow") {
+    },
+    arrow(fire, { count, charge = 0, reach }) {
       for (let i = 0; i < count; i++) {
         const u = (2 * i) / (count - 1) - 1;
         fire(charge, u * reach, 22 * u * u, charge ? 21 : 49, {
@@ -211,23 +211,25 @@ const weaponInk = (() => {
           side: u,
         });
       }
-    } else if (type === "slash") {
+    },
+    slash(fire, { radius, charge = 0, reach, horizontal }) {
       for (let i = -3; i <= 3; i++) {
         const u = i / 3,
           d = reach * u;
         fire(
           charge + i * 9,
-          p.horizontal ? d : d * 0.08,
-          p.horizontal ? -12 * u : d,
+          horizontal ? d : d * 0.08,
+          horizontal ? -12 * u : d,
           radius * (1 - 0.25 * u * u),
           {
-            sx: p.horizontal ? 1.95 : 1,
-            sy: p.horizontal ? 1 : 1.55,
+            sx: horizontal ? 1.95 : 1,
+            sy: horizontal ? 1 : 1.55,
             travel: 105,
           },
         );
       }
-    } else if (type === "bucket") {
+    },
+    bucket(fire, { count }) {
       for (let i = 0; i < count; i++) {
         const offset = i - (count - 1) / 2;
         fire(
@@ -244,23 +246,34 @@ const weaponInk = (() => {
           },
         );
       }
-    } else if (type === "bubble") {
+    },
+    bubble(fire) {
       for (let i = 0; i < 4; i++)
         fire(i * 83, i * 79 - 118, 35 * Math.cos(i * 2), 32, {
           travel: 260,
           bubble: true,
           arc: 105,
         });
-    } else if (type === "spiral") {
+    },
+    spiral(fire, { radius }) {
       fire(0, 0, 0, radius, { spin: true, travel: 335, arc: 95 });
-    } else if (type === "blast") {
+    },
+    blast(fire, { count, radius, travel, lob }) {
       for (let i = 0; i < count; i++)
         fire(i * 333, (i - (count - 1) / 2) * 149, 0, radius, {
           blast: true,
-          travel: p.travel,
-          arc: p.lob ? 216 : 0,
+          travel,
+          arc: lob ? 216 : 0,
         });
+    },
+  };
+
+  function plan(p) {
+    const hits = [];
+    function fire(delay, x, y, radius, attrs = {}) {
+      hits.push({ delay, x, y, radius, travel: 155, side: 1, ...attrs });
     }
+    patterns[p.type](fire, p);
     return hits;
   }
 
